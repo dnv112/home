@@ -685,7 +685,7 @@ dc:{201:'PHÒNG GOLD',202:'PHÒNG VIP',301:'PHÒNG GOLD',302:'PHÒNG VIP',401:'P
 cs4:{101:'PHÒNG GOLD',202:'PHÒNG GOLD',302:'PHÒNG GOLD',402:'PHÒNG VIP',502:'PHÒNG VIP',201:'PHÒNG SUITE',301:'PHÒNG SUITE',401:'PHÒNG DIAMOND',501:'PHÒNG DIAMOND'}
 };
 
-const siteConfig=Object.freeze(Object.fromEntries(Object.entries({ndh:'CS1 · Cầu Giấy',llq:'CS2 · Tây Hồ',dc:'CS3 · Ba Đình',cs4:'CS4 · Đội Cấn (Ngõ 209)'}).map(([id,name])=>[id,Object.freeze({name,address:({ndh:'Số 60, ngõ 144 Nguyễn Đình Hoàn – Cầu Giấy',llq:'Số 16, hẻm 51/2, ngõ 89 Lạc Long Quân – Tây Hồ',dc:'Số 10, ngách 222F, ngõ 260 Đội Cấn – Ba Đình',cs4:'Số 100B, ngõ 209 Đội Cấn · Cách mặt đường lớn 200m'})[id],street:({ndh:'Nguyễn Đình Hoàn',llq:'Lạc Long Quân',dc:'Đội Cấn',cs4:'Đội Cấn'})[id],rates:rates[id],rooms:roomMap[id]})])));
+const siteConfig=Object.freeze(Object.fromEntries(Object.entries({ndh:'CS1 · Cầu Giấy',llq:'CS2 · Tây Hồ',dc:'CS3 · 260 Đội Cấn',cs4:'CS4 · 209 Đội Cấn'}).map(([id,name])=>[id,Object.freeze({name,address:({ndh:'Số 60, ngõ 144 Nguyễn Đình Hoàn – Cầu Giấy',llq:'Số 16, hẻm 51/2, ngõ 89 Lạc Long Quân – Tây Hồ',dc:'Số 10, ngách 222F, ngõ 260 Đội Cấn – Ba Đình',cs4:'Số 100B, ngõ 209 Đội Cấn - Ba Đình'})[id],street:({ndh:'Số 60, ngõ 144 Nguyễn Đình Hoàn – Cầu Giấy',llq:'Số 16, hẻm 51/2, ngõ 89 Lạc Long Quân – Tây Hồ',dc:'Số 10, ngách 222F, ngõ 260 Đội Cấn – Ba Đình',cs4:'Số 100B, ngõ 209 Đội Cấn - Ba Đình'})[id],rates:rates[id],rooms:roomMap[id]})])));
 const siteNames=Object.fromEntries(Object.entries(siteConfig).map(([id,s])=>[id,s.name]));
 const siteAddresses=Object.fromEntries(Object.entries(siteConfig).map(([id,s])=>[id,s.address]));
 
@@ -1155,7 +1155,7 @@ async function downloadReceipt(){
   round(516,352,416,114,16,'#f0f5f2');
   fieldLabel('Cơ sở','home',100,382);
   value(snapshot.site,100,392,376,39,26,22,600);
-  text(snapshot.street,100,453,20,400,muted);
+  value(snapshot.street,100,425,376,39,17,13,400,2,'left',muted);
   fieldLabel('Hạng phòng / Mã phòng','bed',536,382);
   value(snapshot.type+' · P'+snapshot.room,536,403,376,45,28,22,600);
   text('Số lượng khách',100,516,20,400,muted);
