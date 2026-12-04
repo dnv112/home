@@ -1235,12 +1235,12 @@ $('copyCheckinGuide').addEventListener('click',async()=>{
   if(!doorPassword){$('copystatus').textContent='Chưa có mật khẩu khóa phòng cho mã '+room+'. Vui lòng kiểm tra lại.';return;}
   lines=[ 'Cơ Sở 3: Đội Cấn',`HƯỚNG DẪN KHI CHECK IN & CHECK OUT PHÒNG : ${room}`,'1️⃣ Mật Khẩu Cổng Chính : 210314#',`2️⃣ Mật Khẩu Khóa Phòng : ${doorPassword}`,'3️⃣ Mật Khẩu Wifi : 23456789','4️⃣ Sau Khi CHECK OUT Quý Khách Vui Lòng Tắt Hết Thiết Bị Điện Trong Nhà','5️⃣ CẤM SỬ DỤNG CHẤT CẤM, SAU 21H : KHÔNG làm ồn, KHÔNG hát hò, gây mất trật tự, ..... Phát hiện mời RA KHỎI HOME','6️⃣ KHÔNG HÚT THUỐC VÀ SỬ DỤNG CHẤT KÍCH THÍCH TRONG PHÒNG. (Không vứt tàn thuốc sang mái nhà hàng xóm)'];
  }else{
-  const cs4Doors={'P101':'169','P202':'219','P302':'369','P402':'469','P502':'569','P201':'239','P301':'319','P401':'419','P501':'519'};
+  const cs4Doors={'P101':'169','P202':'219','P302':'369','P402':'469','P502':'569','P201':'239','P301':'319','P401':'419','P501':'219'};
   const cs4TurnRight=['P201','P202','P301','P302','P401','P402','P501','P502'];
   const door=cs4Doors[room];
   if(!door){$('copystatus').textContent='Chưa có mật khẩu cửa cho phòng '+room+'. Vui lòng kiểm tra lại.';return;}
   const direction=cs4TurnRight.includes(room)?' (xoay về bên phải)':' (mở bình thường như cửa)';
-  lines=['Cơ Sở 4: Số 100B, Ngõ 209 Đội Cấn (cách mặt đường lớn 200m)',`HƯỚNG DẪN KHI CHECK IN & CHECK OUT PHÒNG : ${room}`,'1️⃣ Mật Khẩu Cổng : 100209#',`2️⃣ Mật Khẩu Cửa : ${door}${direction}`,'3️⃣ Wifi: Sunhomestay '+room+' · Mật khẩu: 88888888',commonRules];
+  lines=['Cơ Sở 4: Số 100B, Ngõ 209 Đội Cấn (cách mặt đường lớn 200m)',`HƯỚNG DẪN KHI CHECK IN & CHECK OUT PHÒNG : ${room}`,'1️⃣ Mật Khẩu Cổng : 100209#',`2️⃣ Mật Khẩu Cửa : ${door}${direction}`,'3️⃣ Wifi: Sunhomestay '+room+' · Mật khẩu: '+(room==='P301'?'88888888@':'88888888'),commonRules];
  }
  const txt=lines.join('\n');
  await copyTextWithStatus(txt,'Đã sao chép hướng dẫn check-in cho '+room+'.');
