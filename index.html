@@ -96,11 +96,11 @@ h2,h3,h4,p{margin-top:0}
 .promo-policy-intro p{margin:7px 0 0}
 .promo-policy-details{margin-top:7px}
 .promo-policy-details summary span{margin-left:auto;font-size:9px;font-weight:400}
-.promo-policy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.promo-policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
 .promo-policy-month{padding:8px;background:white;border:1px solid #e4ebf5;border-radius:7px}
 .promo-policy-month h4{font-size:11px;margin:0 0 7px}
 .promo-policy-month h4 small{display:block;font-size:9px;font-weight:400;color:var(--muted)}
-.promo-policy-line{display:flex;justify-content:space-between;gap:5px;font-size:9px;white-space:nowrap}
+.promo-policy-line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 5px;font-size:10px}
 .promo-discount{color:#ae7a23}
 .promo-footnote{font-size:8px;margin:5px 0 0}
 .discount-field{margin-bottom:14px}
@@ -604,9 +604,14 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
   <details class="promo-policy-details">
     <summary>Chính sách ưu đãi theo tháng <span>Áp dụng cả 4 cơ sở</span></summary>
     <div class="promo-policy-grid">
-      <section class="promo-policy-month"><h4>T10 <small>05–31/10</small></h4><div class="promo-policy-line"><b>T2–T5</b><strong class="promo-discount">−15%</strong></div><div class="promo-policy-line"><b>T6–T7</b><strong>Đúng giá* </strong></div><div class="promo-policy-line"><b>CN</b><strong class="promo-discount">−10%</strong></div><p class="promo-footnote">* Giảm tối đa không quá 5%</p></section>
-      <section class="promo-policy-month"><h4>T11 <small>01–30/11/2026</small></h4><div class="promo-policy-line"><b>T2–T5 &amp; CN</b><strong class="promo-discount">−20%</strong></div><div class="promo-policy-line"><b>T6–T7</b><strong class="promo-discount">−10%</strong></div></section>
-      <section class="promo-policy-month"><h4>T12 và các tháng sau <small>Từ 01/12/2026</small></h4><div class="promo-policy-line"><b>CN &amp; T2–T5</b><strong class="promo-discount">−15%</strong></div><div class="promo-policy-line"><b>T6</b><strong class="promo-discount">−5%</strong></div><div class="promo-policy-line"><b>T7</b><strong>Không giảm</strong></div></section>
+      <section class="promo-policy-month">
+        <h4>Tháng 01/2027 <small>01/01 – 31/01/2027</small></h4>
+        <div class="promo-policy-line"><b>T2–T5</b><strong class="promo-discount">−10%</strong></div>
+        <div class="promo-policy-line"><b>T6, T7 &amp; CN</b><strong>Đúng giá</strong></div>
+      </section>
+      <section class="promo-policy-month"><h4>Mức mặc định <small>Tháng 12/2026 và từ 01/02/2027</small></h4><div class="promo-policy-line"><b>CN &amp; T2–T5</b><strong class="promo-discount">−15%</strong></div><div class="promo-policy-line"><b>T6</b><strong class="promo-discount">−5%</strong></div><div class="promo-policy-line"><b>T7</b><strong>Không giảm</strong></div></section>
+      <section class="promo-policy-month"><h4>Tháng 11/2026 <small>01/11 – 30/11/2026</small></h4><div class="promo-policy-line"><b>T2–T5 &amp; CN</b><strong class="promo-discount">−20%</strong></div><div class="promo-policy-line"><b>T6–T7</b><strong class="promo-discount">−10%</strong></div></section>
+      <section class="promo-policy-month"><h4>Tháng 10/2026 <small>05/10 – 31/10/2026</small></h4><div class="promo-policy-line"><b>T2–T5</b><strong class="promo-discount">−15%</strong></div><div class="promo-policy-line"><b>T6–T7</b><strong>Đúng giá* </strong></div><div class="promo-policy-line"><b>CN</b><strong class="promo-discount">−10%</strong></div><p class="promo-footnote">* Giảm tối đa không quá 5%</p></section>
     </div>
   </details>
 </div>
@@ -700,7 +705,13 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
       </ul>
       <p>Ví dụ, với gói 300.000đ, trả lúc 11h30 hết 375.000đ, trả đúng 12h hết 400.000đ. Từ 12h01, hệ thống tính giá thường từ đầu.</p>
     </article>
-<article class="rule-card"><h4>5. Chính sách ưu đãi – Áp dụng cả 4 cơ sở</h4><p><b>Từ 01/12/2026 và các tháng sau:</b> Chủ nhật và Thứ 2–Thứ 5 giảm <b>15%</b>; Thứ 6 giảm <b>5%</b>; Thứ 7 <b>không giảm</b>. Áp dụng cho đặt phòng và gia hạn tại cả 4 cơ sở.</p><p><b>Chính sách tháng 11/2026:</b> Thứ 2–Thứ 5 và Chủ nhật giảm 20%; Thứ 6–Thứ 7 giảm 10%, áp dụng từ 01/11 đến hết 30/11/2026.</p><p>Ưu đãi tự động theo ngày của từng mốc tính phí qua đêm/ngày đêm. Giá theo tiếng và tiền giờ lẻ không áp dụng giảm; gói giá ưu đãi riêng giữ nguyên quy tắc hiện có.</p></article>
+<article class="rule-card">
+      <h4>5. Chính sách ưu đãi cho cả 4 cơ sở</h4>
+      <p><b>Từ 01/01 đến hết 31/01/2027</b>, giảm <b>10%</b> từ thứ Hai đến thứ Năm. Thứ Sáu, thứ Bảy và Chủ nhật tính đúng giá niêm yết.</p>
+      <p><b>Trong tháng 12/2026 và từ 01/02/2027</b>, giảm 15% từ thứ Hai đến thứ Năm và Chủ nhật, giảm 5% vào thứ Sáu. Thứ Bảy tính đúng giá.</p>
+      <p><b>Trong tháng 11/2026</b>, giảm 20% từ thứ Hai đến thứ Năm và Chủ nhật, giảm 10% vào thứ Sáu và thứ Bảy.</p>
+      <p>Khi đặt phòng hoặc gia hạn, mức giảm phụ thuộc vào ngày bắt đầu của từng khoảng tính giá qua đêm hoặc ngày đêm. Giá theo giờ, giờ lẻ và gói SALE không được giảm thêm.</p>
+    </article>
   </div>
 </details>
 </section><footer class="page-footer"><span>Sun Homestay · Công cụ đặt phòng</span><a href="tel:0975758403">Hỗ trợ: 0975.758.403</a></footer>
@@ -798,9 +809,13 @@ async function copyTextWithStatus(text,successMessage,options={}){
  return copied;
 }
 const STANDARD_DISCOUNT_START=new Date(2026,11,1).getTime();
+function isJanuary2027(date){
+ return date.getFullYear()===2027 && date.getMonth()===0;
+}
 function rateForDate(date,mode='booking'){
  const weekday=date.getDay(),month=date.getMonth();
- // Từ 01/12/2026, đặt phòng và gia hạn dùng chung chính sách này.
+ // Áp dụng theo ngày bắt đầu của từng khoảng tính phí cho cả đặt phòng và gia hạn.
+ if(isJanuary2027(date))return weekday>=1 && weekday<=4 ? 10 : 0;
  if(date.getTime()>=STANDARD_DISCOUNT_START)return weekday===6?0:weekday===5?5:15;
  if(date.getFullYear()===2026&&month===10)return weekday===5||weekday===6?10:20;
  if(month===10)return weekday>=1&&weekday<=4?15:weekday===0?10:0;
@@ -1285,11 +1300,24 @@ function buildPricingNote(result){
    lines.push('T2–T5 & CN: Giảm 20% | T6–T7: Giảm 10%');
    lines.push('Thời gian áp dụng: 01/11–30/11/2026');lines.push('');
  }
- if(segments.some(seg=>seg.start.getTime()>=STANDARD_DISCOUNT_START)){
-   lines.push('CHÍNH SÁCH ƯU ĐÃI TỪ T12/2026 – ÁP DỤNG CẢ 4 CƠ SỞ');
-   lines.push('CN & T2–T5: Giảm 15% | T6: Giảm 5% | T7: Không giảm');
-   lines.push('Thời gian áp dụng: Từ 01/12/2026 và các tháng sau');
-   lines.push('Ưu đãi áp dụng cho giá qua đêm và ngày đêm. Gói SALE và tiền giờ lẻ không giảm thêm.');lines.push('');
+ const chargeDates=segments.filter(seg=>seg.label==='Qua đêm'||seg.label==='Ngày đêm').map(seg=>seg.start);
+ const hasJanuary=chargeDates.some(isJanuary2027);
+ const hasStandard=chargeDates.some(d=>d.getTime()>=STANDARD_DISCOUNT_START&&!isJanuary2027(d));
+ if(hasJanuary){
+   lines.push('ƯU ĐÃI THÁNG 01/2027 · CẢ 4 CƠ SỞ');
+   lines.push('Từ 01/01/2027 đến hết 31/01/2027');
+   lines.push('T2–T5 giảm 10% | T6, T7 và CN đúng giá');
+   lines.push('');
+ }
+ if(hasStandard){
+   lines.push('ƯU ĐÃI MẶC ĐỊNH · CẢ 4 CƠ SỞ');
+   lines.push('Tháng 12/2026 và từ 01/02/2027');
+   lines.push('T2–T5 và CN giảm 15% | T6 giảm 5% | T7 đúng giá');
+   lines.push('');
+ }
+ if(hasJanuary||hasStandard){
+   lines.push('Mức giảm tính theo ngày bắt đầu của từng khoảng qua đêm hoặc ngày đêm.');
+   lines.push('Giá theo giờ, giờ lẻ và gói SALE không giảm thêm.');lines.push('');
  }
  lines.push('Cơ Sở: '+siteNames[$('site').value]+' – '+siteAddresses[$('site').value]);
  lines.push('Mã Phòng: P'+$('room').value);
