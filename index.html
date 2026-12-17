@@ -607,8 +607,9 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
 </div>
 <div class="promo-policy-note" aria-label="Tóm tắt hướng dẫn và chính sách ưu đãi">
   <details class="promo-policy-intro"><summary>Cách áp dụng gói SALE</summary>
-    <p>Chọn <b>Giá SALE</b> và mức giá được thông báo cho ngày nhận phòng. Gói áp dụng đến <b>10h hôm sau</b>. Từ sau 10h đến hết 12h trưa, phụ thu 50.000đ/giờ theo số phút thực tế, tối đa 100.000đ.</p>
-    <p><b>Trả sau 12h trưa hôm sau</b> thì tính giá thường cho toàn bộ thời gian từ lúc nhận phòng. Bỏ cả giá gói và phụ thu SALE.</p>
+    <p>Chọn <b>Giá SALE</b> và mức giá của cơ sở trong ngày nhận phòng. Gói SALE kết thúc lúc <b>10h hôm sau</b>.</p>
+    <p><b>Ở từ 2 đêm</b> thì giữ giá SALE đêm đầu. Từ 10h, tính giá ngày đêm cho 22 giờ đầu rồi 24 giờ mỗi ngày tiếp theo. Phần còn lại tính theo khung giờ. Không cộng phụ thu SALE.</p>
+    <p><b>Chỉ ở 1 đêm</b> thì sau 10h đến đúng 12h phụ thu 50.000đ/giờ theo số phút thực tế. Nếu trả sau 12h cùng ngày, tính giá thường cho toàn bộ thời gian từ lúc nhận phòng.</p>
   </details>
   <details class="promo-policy-details">
     <summary>Chính sách ưu đãi theo tháng <span>CS1 – CS4</span></summary>
@@ -685,12 +686,13 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
       <h4>1. Tính tiền theo ngày – khách đặt dài ngày</h4>
       <p>Áp dụng cho cả Cơ sở 1, Cơ sở 2, Cơ sở 3 và Cơ sở 4.</p>
       <ul>
-        <li><b>Ở 1 ngày:</b> 22 giờ + số giờ dư × 30.000đ (Cơ sở 3 và 4: giờ dư × 50.000đ).</li>
-        <li><b>Ở 2 ngày:</b> 22 + 24 + số giờ dư × 30.000đ (Cơ sở 3 và 4: giờ dư × 50.000đ).</li>
-        <li><b>Ở 3 ngày:</b> 22 + 24 × 2 + số giờ dư × 30.000đ (Cơ sở 3 và 4: giờ dư × 50.000đ).</li>
-        <li><b>Ở 4 ngày:</b> 22 + 24 × 3 + số giờ dư × 30.000đ (Cơ sở 3 và 4: giờ dư × 50.000đ).</li>
+        <li><b>Giá thường</b> tính 22 giờ đầu theo giá ngày đêm. Mỗi 24 giờ trọn vẹn tiếp theo tính thêm một gói ngày đêm.</li>
+        <li><b>SALE đêm đầu</b> kết thúc lúc 10h hôm sau. Với khách ở từ 2 đêm, bắt đầu tính 22 giờ đầu từ 10h đó, sau đó tính từng gói 24 giờ.</li>
+        <li><b>Giờ dư dưới 6 giờ</b> tính theo số phút thực tế, 30.000đ/giờ ở CS1–CS2 hoặc 50.000đ/giờ ở CS3–CS4.</li>
+        <li><b>Giờ dư từ 6 giờ</b> tính giá qua đêm nếu nằm trong khung qua đêm quy định ở mục 2. Các trường hợp còn lại tính giá ngày đêm.</li>
       </ul>
-      <p><b>Quy tắc giờ dư:</b> Giờ dư từ 6 giờ tính theo khung qua đêm của cơ sở hoặc giá ngày đêm nếu ngoài khung. Với khách đặt từ đầu và số giờ dư dưới 6 giờ, áp dụng phụ thu giờ dư: Cơ sở 1 + 2 là 30.000đ/giờ, Cơ sở 3 + 4 là 50.000đ/giờ (áp dụng cho khách ở dài ngày).</p>
+      <p>Ví dụ, nhận phòng lúc 23h thì gói đầu kết thúc lúc 21h hôm sau. Sau một gói 24 giờ, chặng cuối 21h–10h sáng hôm sau tính qua đêm. Nếu trả lúc 10h01, chặng cuối tính ngày đêm.</p>
+      <p>Chặng cuối 04h30–16h30 tính ngày đêm. Chặng 08h–19h cùng ngày tính qua đêm.</p>
       <section class="extension-rule-note" aria-label="Quy tắc gia hạn cho khách đang ở">
   <div class="extension-rule-note-head"><span class="extension-rule-note-symbol" aria-hidden="true">◷</span><div><h5>Trường hợp gia hạn</h5><span>Áp dụng cho khách đang ở</span></div></div>
   <dl class="extension-rule-note-list">
@@ -718,14 +720,15 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
       <p><b>Lưu ý:</b> Nếu khách thuê 3–5 giờ muốn check-in từ 07:00 sáng và phòng đêm trước đã có khách check-out lúc 06:00, có thể tính theo giá tiếng.</p>
     </article>
 <article class="rule-card">
-      <h4>4. Giá SALE và phụ thu đến 12h trưa hôm sau</h4>
-      <p>Cả 4 cơ sở áp dụng cùng quy tắc khi chọn <b>Giá SALE</b>. Các mốc dưới đây tính theo ngày ngay sau ngày nhận phòng.</p>
+      <h4>4. Giá SALE theo ngày nhận phòng</h4>
+      <p>Chọn <b>Giá SALE</b> và mức giá của cơ sở vào ngày khách nhận phòng. Chỉ đêm đầu được hưởng gói SALE. Gói này không giảm thêm theo thứ.</p>
+      <p><b>Khách ở từ 2 đêm</b> giữ giá SALE đến 10h hôm sau. Từ 10h, áp dụng giá và ưu đãi theo ngày bắt đầu từng gói. Không cộng phụ thu SALE từ 10h đến 12h.</p>
       <ul>
-        <li><b>Đến 10h</b> tính đúng giá SALE đã chọn.</li>
-        <li><b>Sau 10h đến đúng 12h</b> cộng 50.000đ/giờ theo thời gian thực tế sau 10h. Gói và phụ thu SALE không giảm thêm.</li>
-        <li><b>Sau 12h</b> tính lại toàn bộ thời gian từ lúc nhận đến lúc trả phòng theo giá thường, gồm ưu đãi theo ngày nếu có. Bỏ cả gói và phụ thu SALE.</li>
+        <li>19h–10h hôm sau tính giá SALE đã chọn.</li>
+        <li>10h–08h hôm sau là 22 giờ, tính một gói ngày đêm.</li>
+        <li>08h–08h hôm sau là 24 giờ, tính thêm một gói ngày đêm. Các ngày tiếp theo tính tương tự. Nếu còn giờ dư, xem mục 1.</li>
       </ul>
-      <p>Ví dụ, với gói 300.000đ, trả lúc 11h30 hết 375.000đ, trả đúng 12h hết 400.000đ. Từ 12h01, hệ thống tính giá thường từ đầu.</p>
+      <p><b>Khách chỉ ở 1 đêm</b> trả trước hoặc đúng 10h tính giá SALE. Trả sau 10h đến đúng 12h phụ thu 50.000đ/giờ, tối đa 100.000đ. Sau 12h cùng ngày, bỏ cả gói và phụ thu SALE, tính giá thường từ lúc nhận phòng.</p>
     </article>
 <article class="rule-card">
       <h4>5. Chính sách ưu đãi theo cơ sở và thời gian</h4>
@@ -904,7 +907,8 @@ function calculateBookingPrice({start,end,price,site,adj=0,promoPrice=0,priorNig
  let kind,base=0,extra=0,discount=0,discountLabel='Không áp dụng';
  const sale=promoPrice>0&&!isCS4December(site,start)?saleWindow(start):null;
  const fullCalendarMonths=calendarMonthCount(start,end);
- // Đúng 12:00 vẫn áp dụng SALE. Quá mốc này, tính cả kỳ theo giá thường từ check-in.
+ // Số đêm theo ngày nhận và trả phòng. Chỉ xét SALE khi người dùng đã chọn giá.
+ const firstNightSale=Boolean(sale && days>=2);
  if(sale && end<=sale.latestCheckout){
    const overtime=end>sale.includedUntil;
    kind=overtime?'SALE + Phụ thu':'SALE đến 10:00';
@@ -924,7 +928,11 @@ function calculateBookingPrice({start,end,price,site,adj=0,promoPrice=0,priorNig
  const earlyHourlyException=priorNightOccupied && start.getHours()<8 && hours>=3 && hours<6;
  const lateNightCheckout=start.getHours()>=PRICING_POLICY.nightStartHour && end>=new Date(start.getFullYear(),start.getMonth(),start.getDate()+1) && end>new Date(start.getFullYear(),start.getMonth(),start.getDate()+1,PRICING_POLICY.nightEndHour);
  const overnightWindow=!lateNightCheckout && !earlyHourlyException && (isNightWindow(start,end)||(priorNightOccupied&&hours>=6&&hours<=12&&!earlyCheckinOutsideMorningWindow));
- if(fullCalendarMonths>0)kind=`Thuê ${fullCalendarMonths} tháng lịch (${days} ngày)`;
+ if(firstNightSale){
+   kind='SALE + Ngày đêm';
+   base=promoPrice;
+   recordCharge(start,sale.includedUntil,promoPrice,0,0,'SALE đêm đầu');
+ }else if(fullCalendarMonths>0)kind=`Thuê ${fullCalendarMonths} tháng lịch (${days} ngày)`;
  else if(overnightWindow)kind='Qua đêm';
  else if(hours<=2){kind='2H';base=price.h2;}
  else if(hours<=3 && (start.getHours()>=8 || priorNightOccupied)){kind='3H';base=price.h3;}
@@ -946,12 +954,13 @@ function calculateBookingPrice({start,end,price,site,adj=0,promoPrice=0,priorNig
  if(kind==='Qua đêm'){
    addPeriod(start,end,'night');
    discountLabel=[...labels][0];
- }else if(kind==='Ngày đêm'||fullCalendarMonths>0){
-   // Ngày đầu 22 giờ, các ngày tiếp theo 24 giờ. Giờ lẻ dưới 6 giờ không giảm.
-   const afterFirst=Math.max(0,hours-22);
+ }else if(firstNightSale||kind==='Ngày đêm'||fullCalendarMonths>0){
+   // Sau SALE, mốc tính gói 22 giờ là 10h hôm sau. Ngày tiếp theo vẫn tính 24 giờ.
+   const regularStart=firstNightSale?sale.includedUntil:start;
+   const afterFirst=Math.max(0,(end-regularStart)/36e5-22);
    const fullDays=1+Math.floor(afterFirst/24);
    const remainderHours=afterFirst%24;
-   let cursor=new Date(start);
+   let cursor=new Date(regularStart);
    for(let i=0;i<fullDays;i++){
      const next=new Date(Math.min(end.getTime(),cursor.getTime()+(i===0?22:24)*3600000));
      addPeriod(cursor,next,'day');
@@ -965,7 +974,9 @@ function calculateBookingPrice({start,end,price,site,adj=0,promoPrice=0,priorNig
      }else addPeriod(cursor,end,type,true);
    }
    const detailed=(fullCalendarMonths>0||remainderHours>=6)&&!chargeSegments.some(seg=>seg.flat);
-   discountLabel=[...labels].join(' + ')+(detailed?' · ưu đãi theo từng mốc tính phí':'');
+   discountLabel=firstNightSale
+     ?'Sau SALE · '+[...labels].join(' / ')
+     :[...labels].join(' + ')+(detailed?' · ưu đãi theo từng mốc tính phí':'');
  }
  } // kết thúc nhánh tính giá thông thường hoặc gói khuyến mãi
  if(!chargeSegments.length){recordCharge(start,end,base+extra,base+extra?discount/(base+extra)*100:0,discount,kind);}
@@ -1005,10 +1016,12 @@ function calculate(){
  }
  if(promoPrice>0){
    const sale=saleWindow(start);
-   if(end>sale.latestCheckout){
+   if(result.segments[0].label==='SALE đêm đầu'){
+     message='SALE đêm đầu '+money(promoPrice)+' đến 10h hôm sau. Từ 10h tính 22 giờ đầu, sau đó 24 giờ mỗi ngày. Không cộng phụ thu SALE.';
+   }else if(end>sale.latestCheckout){
      const minutes=Math.round((end-start)/60000);
      const duration=Math.floor(minutes/60)+' giờ'+(minutes%60?' '+(minutes%60)+' phút':'');
-     message='Trả phòng sau 12h hôm sau. Tính giá thường cho toàn bộ '+duration+' từ lúc nhận phòng, bỏ gói và phụ thu SALE.';
+     message='Trả sau 12h hôm sau. Tính giá thường cho toàn bộ '+duration+' từ lúc nhận phòng, bỏ gói và phụ thu SALE.';
    }else if(end>sale.includedUntil){
      message='Giá SALE '+money(base)+' + phụ thu sau 10h '+money(extra)+'.';
    }else{
@@ -1020,7 +1033,19 @@ function calculate(){
 
 function renderChargeDetails(result){
  const fmt=d=>d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
- $('chargeDetails').innerHTML='<div class="segment-list">'+result.segments.map(seg=>'<div class="segment-item"><b>'+seg.label+'</b><span>'+fmt(seg.start)+' → '+fmt(seg.end)+'</span><div class="segment-money"><span>'+money(seg.fee)+(seg.flat?' · Đồng giá':seg.pct?' · Giảm '+Number(seg.pct.toFixed(2))+'%':' · Không giảm')+'</span><strong>'+money(seg.fee-seg.discount)+'</strong></div></div>').join('')+'</div><p class="segment-adjust">Ưu đãi tổng làm tròn xuống 1.000đ. Giờ lẻ giữ nguyên cách tính theo thời lượng thực tế.</p>';
+ const duration=(seg)=>{
+   const mins=Math.round((seg.end-seg.start)/60000);
+   return Math.floor(mins/60)+'h'+(mins%60?String(mins%60).padStart(2,'0'):'');
+ };
+ const html=result.segments.map((seg,i)=>{
+   const isSaleExtra=seg.label.startsWith('Phụ thu SALE');
+   const prefix=result.segments.length>1 && !isSaleExtra && seg.label!=='Giờ dư'?'Ngày '+(i+1)+' · ':'';
+   const detail=seg.flat?'Đồng giá':seg.pct?'Giảm '+Number(seg.pct.toFixed(2))+'%':'Không giảm';
+   return '<div class="segment-item"><b>'+prefix+seg.label+' · '+duration(seg)+'</b>'+
+    '<span>'+fmt(seg.start)+' → '+fmt(seg.end)+'</span>'+
+    '<div class="segment-money"><span>'+money(seg.fee)+' · '+detail+'</span><strong>'+money(seg.fee-seg.discount)+'</strong></div></div>';
+ }).join('');
+ $('chargeDetails').innerHTML='<div class="segment-list">'+html+'</div><p class="segment-adjust">Tổng ưu đãi được làm tròn xuống 1.000đ. Giờ lẻ tính theo thời gian thực tế.</p>';
 }
 function requirePricing(){
  calculate();
@@ -1285,7 +1310,12 @@ function buildPricingNote(result){
  const fmtMoney=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
  const weekdayName=d=>['Chủ Nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][d.getDay()];
  const lines=[];
- if(segments.some(seg=>seg.start.getFullYear()===2026&&seg.start.getMonth()===10)){
+ if(segments[0].label==='SALE đêm đầu'){
+   lines.push('SALE ĐÊM ĐẦU · '+fmtMoney(segments[0].fee)+' đến 10h ngày '+fmtDate(segments[0].end));
+   lines.push('Từ 10h tính 22 giờ đầu, sau đó 24 giờ mỗi ngày. Không cộng phụ thu SALE.');
+   lines.push('');
+ }
+ if(segments.some(seg=>seg.start.getFullYear()===2026&&seg.start.getMonth()===10&&seg.label!=='SALE đêm đầu')){
    lines.push('CHÍNH SÁCH ƯU ĐÃI T11 – ÁP DỤNG CẢ 4 CƠ SỞ');
    lines.push('T2–T5 & CN: Giảm 20% | T6–T7: Giảm 10%');
    lines.push('Thời gian áp dụng: 01/11–30/11/2026');lines.push('');
@@ -1324,7 +1354,7 @@ function buildPricingNote(result){
  segments.forEach((seg,i)=>{
    const h=((seg.end-seg.start)/3600000).toLocaleString('vi-VN',{maximumFractionDigits:2});
    const pct=Number(seg.pct.toFixed(6)).toLocaleString('vi-VN',{maximumFractionDigits:6});
-   lines.push((seg.label.startsWith('Phụ thu SALE')?'Phụ thu':'Ngày '+(i+1))+' ('+weekdayName(seg.start)+'): '+fmtTime(seg.start)+' '+fmtDate(seg.start)+' - '+fmtTime(seg.end)+' '+fmtDate(seg.end)+': ('+h+'h) '+seg.label+' | '+(seg.flat?'Đồng giá '+fmtMoney(seg.fee):fmtMoney(seg.fee)+' - giảm '+pct+'% = '+fmtMoney(seg.fee-seg.discount)));
+   lines.push((seg.label.startsWith('Phụ thu SALE')?'Phụ thu':'Ngày '+(i+1))+' ('+weekdayName(seg.start)+'): '+fmtTime(seg.start)+' '+fmtDate(seg.start)+' - '+fmtTime(seg.end)+' '+fmtDate(seg.end)+': ('+h+'h) '+seg.label+' | '+(seg.flat?'Đồng giá '+fmtMoney(seg.fee):seg.label==='SALE đêm đầu'?fmtMoney(seg.fee):fmtMoney(seg.fee)+' - giảm '+pct+'% = '+fmtMoney(seg.fee-seg.discount)));
  });
  lines.push('');lines.push('Tổng giá: '+fmtMoney(base+extra));
  lines.push('Ưu đãi (làm tròn xuống 1.000đ): -'+fmtMoney(discount));
