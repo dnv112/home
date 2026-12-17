@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="robots" content="noindex,nofollow,noarchive"/>
 <meta name="theme-color" content="#143657"/>
-<title>Sun Homestay | Đặt phòng & Tính tiền</title>
+<title>Sun Homestay V4 | Đặt phòng & Tính tiền</title>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4b942'/%3E%3Cpath d='M8 29 32 9 56 29' fill='none' stroke='%233c2b13' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M15 27v27h34V27L32 13Z' fill='%23fffaf0' stroke='%233c2b13' stroke-width='3' stroke-linejoin='round'/%3E%3Crect x='26' y='37' width='12' height='17' rx='2' fill='%23c88719'/%3E%3Crect x='18' y='32' width='7' height='7' rx='1' fill='%2395c8e8'/%3E%3Crect x='39' y='32' width='7' height='7' rx='1' fill='%2395c8e8'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 
 <style id="sun-homestay-styles">
@@ -84,6 +84,11 @@ h2,h3,h4,p{margin-top:0}
 .early-night-toggle input{width:18px;height:18px;min-height:18px;accent-color:var(--blue);padding:0;margin:0;cursor:pointer}
 .early-night-switch{display:none}
 .sale-controls{display:grid}
+#saleControls[hidden],#cs4Offer[hidden],#cs4Offer:not([hidden]) + .promo-policy-note .promo-policy-intro{display:none}
+#cs4Offer{border:1px solid #e5cd9e;background:#fffaee;color:#73501b;border-radius:10px;padding:12px 14px;line-height:1.55;font-size:12px;margin:0 0 12px}
+#cs4Offer strong{display:block;font-size:14px;margin-bottom:3px}
+.promo-policy-month.cs4-policy{grid-column:1/-1;border-color:#e5cd9e;background:#fffaee;color:#73501b}
+.cs4-policy p{margin:0}
 .promo-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .field .promo-choice{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 6px;border:1px solid #d9e3ef;border-radius:8px;font-size:11px;cursor:pointer;font-weight:500;background:#fff}
 .promo-choice:has(input:checked){border-color:#ceaa6b;background:#fff9ee;color:#8a5e1d}
@@ -540,7 +545,7 @@ h2,h3,h4,p{margin-top:0}
  .room-video-help{font-size:11px;margin-top:10px}
  .room-video-open{padding:6px 8px;font-size:10px}
 }
-.quick-panel .btnrow #copyBookingPolicy{grid-column:1 / -1}
+
 
 /* Quick actions: one balanced grid, all nine actions. */
 #qrPanel .quick-heading{margin-bottom:10px;min-height:0}
@@ -550,7 +555,7 @@ h2,h3,h4,p{margin-top:0}
 #qrPanel .quick-grid .quick-video{background:#eef5fa;border-color:#d2e1ed}
 #qrPanel .quick-grid .quick-video:disabled{opacity:.55;cursor:not-allowed}
 #qrPanel .quick-grid .button-icon{flex-shrink:0}
-@media(max-width:760px){#qrPanel .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#qrPanel .quick-grid #copyBookingPolicy{grid-column:1/-1}#qrPanel .quick-grid .btn{min-height:48px}}
+@media(max-width:760px){#qrPanel .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#qrPanel .quick-grid .btn{min-height:48px}}
 </style>
 <style>
 /* Compact quick actions: prevent inherited flex/grid stretching. */
@@ -595,21 +600,29 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
 <div class="two"><div class="field"><label for="checkin"><svg class="booking-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M12 13v5m-3-3 3 3 3-3"/></svg><span>Giờ Check-in</span></label><input id="checkin" type="datetime-local"/></div><div class="field"><label for="checkout"><svg class="booking-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M12 18v-5m-3 3 3-3 3 3"/></svg><span>Giờ Check-out</span></label><input id="checkout" type="datetime-local"/></div></div>
 <div class="two"><div class="field"><label for="guestCount"><svg class="booking-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9" cy="7" r="4"/></svg><span>Số Khách</span></label><input id="guestCount" min="1" placeholder="Nhập số khách" step="1" type="number" value="2"/></div><div class="field"><label for="manual"><svg class="booking-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-5a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H8M12 6v12"/></svg><span>Phụ thu / giảm trừ</span></label><input id="manual" step="1000" type="number" value="0"/></div></div>
 <div class="field early-night-option"><label class="early-night-card" for="priorNightOccupied"><span class="early-night-icon" aria-hidden="true"><svg class="booking-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg></span><span class="early-night-copy"><strong>Báo đêm trước có khách</strong><small>Nếu khách nhận phòng trước 08:00 và thuê 3–5 giờ, tích chọn để áp dụng giá theo tiếng.</small></span><span class="early-night-toggle"><input id="priorNightOccupied" type="checkbox"/><span class="early-night-switch" aria-hidden="true"></span></span></label></div>
-<div class="sale-controls"><div class="field"><label class="promo-label"><svg class="booking-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9H7a3 3 0 1 1 3-3c0 2 2 3 2 3Zm0 0h5a3 3 0 1 0-3-3c0 2-2 3-2 3Z"/></svg><span>Gói SALE</span></label><div class="promo-options promo-options-custom"><label class="promo-choice"><input checked="" name="promoNight" type="radio" value="0"/> <span>Giá thường</span></label><label class="promo-choice promo-custom-choice"><input name="promoNight" type="radio" value="custom"/> <span>Giá SALE</span></label></div></div><div class="field promo-price-field"><label for="promoCustomPrice">Mức giá ưu đãi</label><select aria-label="Giá trị ưu đãi" class="promo-custom-price" id="promoCustomPrice"><option value="300000">300.000đ</option><option value="350000">350.000đ</option><option value="400000">400.000đ</option><option value="450000">450.000đ</option></select></div></div>
+<div class="sale-controls" id="saleControls"><div class="field"><label class="promo-label"><svg class="booking-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9H7a3 3 0 1 1 3-3c0 2 2 3 2 3Zm0 0h5a3 3 0 1 0-3-3c0 2-2 3-2 3Z"/></svg><span>Gói SALE</span></label><div class="promo-options promo-options-custom"><label class="promo-choice"><input checked="" name="promoNight" type="radio" value="0"/> <span>Giá thường</span></label><label class="promo-choice promo-custom-choice"><input name="promoNight" type="radio" value="custom"/> <span>Giá SALE</span></label></div></div><div class="field promo-price-field"><label for="promoCustomPrice">Mức giá ưu đãi</label><select aria-label="Giá trị ưu đãi" class="promo-custom-price" id="promoCustomPrice"><option value="300000">300.000đ</option><option value="350000">350.000đ</option><option value="400000">400.000đ</option><option value="450000">450.000đ</option></select></div></div>
+<div id="cs4Offer" role="status" hidden>
+  <strong>CS4 · Đồng giá 400.000đ</strong>
+  Từ 01–31/12/2026, mọi hạng phòng đều có giá 400.000đ cho mỗi gói qua đêm hoặc ngày đêm. Giá theo giờ và giờ lẻ giữ nguyên. Từ 01/01/2027 áp dụng giá theo hạng phòng và ưu đãi chung.
+</div>
 <div class="promo-policy-note" aria-label="Tóm tắt hướng dẫn và chính sách ưu đãi">
   <details class="promo-policy-intro"><summary>Cách áp dụng gói SALE</summary>
     <p>Chọn <b>Giá SALE</b> và mức giá được thông báo cho ngày nhận phòng. Gói áp dụng đến <b>10h hôm sau</b>. Từ sau 10h đến hết 12h trưa, phụ thu 50.000đ/giờ theo số phút thực tế, tối đa 100.000đ.</p>
     <p><b>Trả sau 12h trưa hôm sau</b> thì tính giá thường cho toàn bộ thời gian từ lúc nhận phòng. Bỏ cả giá gói và phụ thu SALE.</p>
   </details>
   <details class="promo-policy-details">
-    <summary>Chính sách ưu đãi theo tháng <span>Áp dụng cả 4 cơ sở</span></summary>
+    <summary>Chính sách ưu đãi theo tháng <span>CS1 – CS4</span></summary>
     <div class="promo-policy-grid">
+      <section class="promo-policy-month cs4-policy">
+        <h4>CS4 · 209 Đội Cấn · 01–31/12/2026</h4>
+        <p>Qua đêm và ngày đêm đồng giá <b>400.000đ</b> cho mọi hạng phòng. Không áp dụng thêm ưu đãi theo thứ hay gói SALE.</p>
+      </section>
       <section class="promo-policy-month">
         <h4>Tháng 01/2027 <small>01/01 – 31/01/2027</small></h4>
         <div class="promo-policy-line"><b>T2–T5</b><strong class="promo-discount">−10%</strong></div>
         <div class="promo-policy-line"><b>T6, T7 &amp; CN</b><strong>Đúng giá</strong></div>
       </section>
-      <section class="promo-policy-month"><h4>Mức mặc định <small>Tháng 12/2026 và từ 01/02/2027</small></h4><div class="promo-policy-line"><b>CN &amp; T2–T5</b><strong class="promo-discount">−15%</strong></div><div class="promo-policy-line"><b>T6</b><strong class="promo-discount">−5%</strong></div><div class="promo-policy-line"><b>T7</b><strong>Không giảm</strong></div></section>
+      <section class="promo-policy-month"><h4>Mức mặc định <small>CS1–CS3 trong tháng 12/2026<br>Cả 4 cơ sở từ 01/02/2027</small></h4><div class="promo-policy-line"><b>CN &amp; T2–T5</b><strong class="promo-discount">−15%</strong></div><div class="promo-policy-line"><b>T6</b><strong class="promo-discount">−5%</strong></div><div class="promo-policy-line"><b>T7</b><strong>Không giảm</strong></div></section>
       <section class="promo-policy-month"><h4>Tháng 11/2026 <small>01/11 – 30/11/2026</small></h4><div class="promo-policy-line"><b>T2–T5 &amp; CN</b><strong class="promo-discount">−20%</strong></div><div class="promo-policy-line"><b>T6–T7</b><strong class="promo-discount">−10%</strong></div></section>
       <section class="promo-policy-month"><h4>Tháng 10/2026 <small>05/10 – 31/10/2026</small></h4><div class="promo-policy-line"><b>T2–T5</b><strong class="promo-discount">−15%</strong></div><div class="promo-policy-line"><b>T6–T7</b><strong>Đúng giá* </strong></div><div class="promo-policy-line"><b>CN</b><strong class="promo-discount">−10%</strong></div><p class="promo-footnote">* Giảm tối đa không quá 5%</p></section>
     </div>
@@ -638,7 +651,16 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
 <div class="line total"><span>THÀNH TIỀN</span><strong id="total">—</strong></div></div><details class="calculation-detail" id="calculationDetail"><summary>Chi tiết từng mốc tính phí</summary><div id="chargeDetails"></div></details>
 </section><div class="resultTop payment-total-head"><div><div class="eyebrow">TỔNG THANH TOÁN DỰ KIẾN</div><div class="muted" id="duration">Nhập thời gian check-in và check-out.</div></div></div><div class="amount" id="grand">—</div><div class="stats"><div class="stat"><b id="hours">—</b><span>Giờ thực tế</span></div><div class="stat"><b id="nights">—</b><span>Ngày chênh lệch</span></div><div class="stat"><b id="perday">—</b><span>Giá ngày đêm</span></div></div></div>
 
-<section class="panel qr-panel quick-panel" id="qrPanel"><div class="quick-heading"><h2>Thao tác nhanh</h2></div><div class="btnrow quick-grid"><button aria-label="Sao chép thông tin" class="btn secondary" id="copy" title="Sao chép thông tin" type="button"><span aria-hidden="true" class="button-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="13" rx="2" width="12" x="8" y="8"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></span><span>TT đặt phòng</span></button><button aria-label="Tải phiếu thanh toán" class="btn" id="downloadReceipt" title="Tải phiếu thanh toán" type="button"><span aria-hidden="true" class="button-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"></path><path d="M9 7h6M9 11h6M9 15h3"></path></svg></span><span>Phiếu TT</span></button><button aria-label="Tải file Note" class="btn secondary" id="downloadNote" title="Tải file Note" type="button"><span aria-hidden="true" class="button-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"></path><path d="M14 3v6h6M12 11v6m-3-3 3 3 3-3"></path></svg></span><span>Tải Note</span></button><button aria-label="Sao chép Form Chốt" class="btn secondary" id="copyCloseForm" title="Sao chép Form Chốt" type="button"><span aria-hidden="true" class="button-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="15" x="5" y="5"></rect><rect height="5" rx="1" width="9" x="8" y="2"></rect><path d="m9 14 2 2 5-5"></path></svg></span><span>Mẫu chốt</span></button><button class="btn secondary quick-video" id="openRoomVideo" title="Xem và gửi video phòng đang chọn" type="button"><span class="button-icon" aria-hidden="true"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="m10 8 6 4-6 4Z"></path></svg></span><span id="roomVideoButtonLabel">Video phòng</span></button><button class="btn secondary quick-video" id="openRouteVideo" type="button"><span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></span><span>Video đường vào</span></button><button aria-label="Sao chép quy định đặt phòng" class="btn secondary" id="copyBookingPolicy" title="Sao chép quy định đặt phòng để gửi khách" type="button"><span aria-hidden="true" class="button-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m12 3 8 3v5c0 5-8 10-8 10S4 16 4 11V6Z"></path><path d="m8 12 3 3 5-6"></path></svg></span><span>Quy định đặt phòng</span></button></div><div aria-live="polite" class="status" id="copystatus"></div></section>
+<section class="panel qr-panel quick-panel" id="qrPanel"><div class="quick-heading"><h2>Thao tác nhanh</h2></div><div class="btnrow quick-grid"><button aria-label="Sao chép thông tin" class="btn secondary" id="copy" title="Sao chép thông tin" type="button"><span aria-hidden="true" class="button-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="13" rx="2" width="12" x="8" y="8"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></span><span>TT đặt phòng</span></button><button aria-label="Tải phiếu thanh toán" class="btn" id="downloadReceipt" title="Tải phiếu thanh toán" type="button"><span aria-hidden="true" class="button-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"></path><path d="M9 7h6M9 11h6M9 15h3"></path></svg></span><span>Phiếu TT</span></button><button aria-label="Tải file Note" class="btn secondary" id="downloadNote" title="Tải file Note" type="button"><span aria-hidden="true" class="button-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"></path><path d="M14 3v6h6M12 11v6m-3-3 3 3 3-3"></path></svg></span><span>Tải Note</span></button><button aria-label="Sao chép Form Chốt" class="btn secondary" id="copyCloseForm" title="Sao chép Form Chốt" type="button"><span aria-hidden="true" class="button-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="15" x="5" y="5"></rect><rect height="5" rx="1" width="9" x="8" y="2"></rect><path d="m9 14 2 2 5-5"></path></svg></span><span>Mẫu chốt</span></button><button class="btn secondary quick-video" id="openRoomVideo" title="Xem và gửi video phòng đang chọn" type="button"><span class="button-icon" aria-hidden="true"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="m10 8 6 4-6 4Z"></path></svg></span><span id="roomVideoButtonLabel">Video phòng</span></button><button class="btn secondary quick-video" id="openRouteVideo" type="button"><span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></span><span>Video đường vào</span></button><button aria-label="Sao chép quy định đặt phòng" class="btn secondary" id="copyBookingPolicy" title="Sao chép quy định đặt phòng để gửi khách" type="button"><span aria-hidden="true" class="button-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m12 3 8 3v5c0 5-8 10-8 10S4 16 4 11V6Z"></path><path d="m8 12 3 3 5-6"></path></svg></span><span>Quy định đặt phòng</span></button>
+<button type="button" class="btn secondary" id="copyHouseRules" aria-label="Sao chép nội quy lưu trú" title="Sao chép nội quy lưu trú bằng tiếng Việt">
+  <span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7M5 9v11h14V9M9 12h6M9 16h6"/></svg></span>
+  <span>Nội quy lưu trú</span>
+</button>
+<button type="button" class="btn secondary" id="copyHouseRulesEn" aria-label="Sao chép nội quy bằng tiếng Anh" title="Sao chép nội quy lưu trú bằng tiếng Anh">
+  <span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg></span>
+  <span>Nội quy (EN)</span>
+</button></div><div aria-live="polite" class="status" id="copystatus"></div>
+<textarea id="houseRulesManual" aria-label="Nội quy để sao chép thủ công" rows="10" readonly hidden></textarea></section>
 <section class="panel rate-panel" id="ratePanel">
 <div class="section rate-section-visible">
 <h3><span class="rates-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M8 13h7M8 17h7"/></svg></span>Bảng giá: <span id="rateSiteName">NĐH – Cầu Giấy</span></h3>
@@ -706,11 +728,12 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
       <p>Ví dụ, với gói 300.000đ, trả lúc 11h30 hết 375.000đ, trả đúng 12h hết 400.000đ. Từ 12h01, hệ thống tính giá thường từ đầu.</p>
     </article>
 <article class="rule-card">
-      <h4>5. Chính sách ưu đãi cho cả 4 cơ sở</h4>
-      <p><b>Từ 01/01 đến hết 31/01/2027</b>, giảm <b>10%</b> từ thứ Hai đến thứ Năm. Thứ Sáu, thứ Bảy và Chủ nhật tính đúng giá niêm yết.</p>
-      <p><b>Trong tháng 12/2026 và từ 01/02/2027</b>, giảm 15% từ thứ Hai đến thứ Năm và Chủ nhật, giảm 5% vào thứ Sáu. Thứ Bảy tính đúng giá.</p>
+      <h4>5. Chính sách ưu đãi theo cơ sở và thời gian</h4>
+      <p><b>Riêng CS4 · 209 Đội Cấn từ 01/12 đến hết 31/12/2026</b>, mỗi gói qua đêm hoặc ngày đêm có giá <b>400.000đ</b> cho mọi hạng phòng. Không giảm thêm theo thứ, không áp dụng gói SALE. Giá theo giờ và tiền giờ lẻ giữ nguyên.</p>
+      <p><b>Từ 01/01 đến hết 31/01/2027</b>, cả 4 cơ sở áp dụng giá theo hạng phòng, giảm <b>10%</b> từ thứ Hai đến thứ Năm. Thứ Sáu, thứ Bảy và Chủ nhật tính đúng giá niêm yết.</p>
+      <p><b>CS1–CS3 trong tháng 12/2026 và cả 4 cơ sở từ 01/02/2027</b>, giảm 15% từ thứ Hai đến thứ Năm và Chủ nhật, giảm 5% vào thứ Sáu. Thứ Bảy tính đúng giá.</p>
       <p><b>Trong tháng 11/2026</b>, giảm 20% từ thứ Hai đến thứ Năm và Chủ nhật, giảm 10% vào thứ Sáu và thứ Bảy.</p>
-      <p>Khi đặt phòng hoặc gia hạn, mức giảm phụ thuộc vào ngày bắt đầu của từng khoảng tính giá qua đêm hoặc ngày đêm. Giá theo giờ, giờ lẻ và gói SALE không được giảm thêm.</p>
+      <p>Khi đặt phòng hoặc gia hạn, mỗi gói tính theo ngày bắt đầu của gói đó. Ví dụ, tại CS4, đêm 31/12 trả sáng 01/01 vẫn là 400.000đ. Gói tiếp theo bắt đầu trong tháng 1 tính theo chính sách tháng 1. Giá theo giờ, giờ lẻ và gói SALE không được giảm thêm.</p>
     </article>
   </div>
 </details>
@@ -777,13 +800,18 @@ function refreshRooms(){const site=$('site').value;const map=roomMap[site];$('ro
 function updateType(){$('type').value=roomMap[$('site').value][$('room').value]||'';$('roomTitle').textContent='Phòng '+$('room').value+' · '+$('type').value;syncPaymentOverview();renderRates();}
 let renderedRatesKey='';
 function renderRates(){
- const key=$('site').value+'|'+$('type').value;
+ const date=new Date($('checkin').value);
+ const flat=isCS4December($('site').value,date);
+ const key=$('site').value+'|'+$('type').value+'|'+flat;
  if(key===renderedRatesKey)return;
  renderedRatesKey=key;
  const site=$('site').value, available=Object.keys(rates[site]).filter(name=>Object.values(roomMap[site]).includes(name));
+ $('saleControls').hidden=flat;
+ $('cs4Offer').hidden=!flat;
+ if(flat)document.querySelector('input[name="promoNight"][value="0"]').checked=true;
  $('rateSiteName').textContent=siteNames[site];
  const value=n=>Math.round(n).toLocaleString('vi-VN');
- $('rates').innerHTML='<table aria-label="Bảng giá phòng, đơn vị đồng"><thead><tr><th>Hạng phòng</th><th>2 giờ</th><th>3 giờ</th><th>Qua đêm ('+PRICING_POLICY.nightStartHour+'h–'+PRICING_POLICY.nightEndHour+'h)</th><th>Ngày đêm'+(site==='dc'||site==='cs4'?' (14h–12h)':'')+'</th></tr></thead><tbody>'+available.map(name=>{const v=rates[site][name];return '<tr'+(name===$('type').value?' class="selected"':'')+'><td>'+name.replace('PHÒNG ','')+'</td><td>'+value(v.h2)+'</td><td>'+value(v.h3)+'</td><td>'+value(v.night)+'</td><td>'+value(v.day)+'</td></tr>';}).join('')+'</tbody></table><p class="rate-footnote">Đơn vị: VNĐ · Giá gốc trước ưu đãi.<br>Giờ dư đặt trước: '+value(rates[site][available[0]].over)+'đ/giờ · Gia hạn sát giờ: 80.000đ/giờ.</p>';
+ $('rates').innerHTML='<table aria-label="Bảng giá phòng, đơn vị đồng"><thead><tr><th>Hạng phòng</th><th>2 giờ</th><th>3 giờ</th><th>Qua đêm ('+PRICING_POLICY.nightStartHour+'h–'+PRICING_POLICY.nightEndHour+'h)</th><th>Ngày đêm'+(site==='dc'||site==='cs4'?' (14h–12h)':'')+'</th></tr></thead><tbody>'+available.map(name=>{const v=rates[site][name],period=periodRates(site,date,v);return '<tr'+(name===$('type').value?' class="selected"':'')+'><td>'+name.replace('PHÒNG ','')+'</td><td>'+value(v.h2)+'</td><td>'+value(v.h3)+'</td><td>'+value(period.night)+'</td><td>'+value(period.day)+'</td></tr>';}).join('')+'</tbody></table><p class="rate-footnote">'+(flat?'Đồng giá tháng 12/2026 · Không giảm thêm.':'Đơn vị: VNĐ · Giá gốc trước ưu đãi.')+'<br>Giờ dư đặt trước: '+value(rates[site][available[0]].over)+'đ/giờ · Gia hạn sát giờ: 80.000đ/giờ.</p>';
 }
 // Reuse the same clipboard fallback for quick actions and the video dialog.
 async function copyTextWithStatus(text,successMessage,options={}){
@@ -809,6 +837,15 @@ async function copyTextWithStatus(text,successMessage,options={}){
  return copied;
 }
 const STANDARD_DISCOUNT_START=new Date(2026,11,1).getTime();
+const CS4_DECEMBER_PRICE=400000;
+function isCS4December(site,date){
+ return site==='cs4' && date.getFullYear()===2026 && date.getMonth()===11;
+}
+// Xét từng gói theo ngày bắt đầu, kể cả khi kỳ ở trải qua hai tháng.
+function periodRates(site,date,rate,mode='booking'){
+ if(isCS4December(site,date))return {night:CS4_DECEMBER_PRICE,day:CS4_DECEMBER_PRICE,pct:0,flat:true};
+ return {night:rate.night,day:rate.day,pct:rateForDate(date,mode),flat:false};
+}
 function isJanuary2027(date){
  return date.getFullYear()===2027 && date.getMonth()===0;
 }
@@ -858,14 +895,14 @@ function saleWindow(start){
  const nextDayAt=hour=>new Date(start.getFullYear(),start.getMonth(),start.getDate()+1,hour,0,0,0);
  return {includedUntil:nextDayAt(PRICING_POLICY.saleEndHour),latestCheckout:nextDayAt(PRICING_POLICY.saleLatestCheckoutHour)};
 }
-function calculateBookingPrice({start,end,price,adj=0,promoPrice=0,priorNightOccupied=false}){
+function calculateBookingPrice({start,end,price,site,adj=0,promoPrice=0,priorNightOccupied=false}){
  const hours=(end-start)/36e5;
  if(!Number.isFinite(hours)||hours<=0||!price||!Number.isFinite(adj)||!Number.isFinite(promoPrice)||promoPrice<0)return null;
  const days=Math.max(0,Math.round((new Date(end.getFullYear(),end.getMonth(),end.getDate())-new Date(start.getFullYear(),start.getMonth(),start.getDate()))/864e5));
  const chargeSegments=[];
  const recordCharge=(from,to,fee,pct,discount,label)=>chargeSegments.push({start:new Date(from),end:new Date(to),fee,pct,discount,label});
  let kind,base=0,extra=0,discount=0,discountLabel='Không áp dụng';
- const sale=promoPrice>0?saleWindow(start):null;
+ const sale=promoPrice>0&&!isCS4December(site,start)?saleWindow(start):null;
  const fullCalendarMonths=calendarMonthCount(start,end);
  // Đúng 12:00 vẫn áp dụng SALE. Quá mốc này, tính cả kỳ theo giá thường từ check-in.
  if(sale && end<=sale.latestCheckout){
@@ -878,35 +915,6 @@ function calculateBookingPrice({start,end,price,adj=0,promoPrice=0,priorNightOcc
      recordCharge(sale.includedUntil,end,extra,0,0,'Phụ thu SALE · 50.000đ/giờ');
    }
    discountLabel='Gói SALE không giảm thêm';
- }else if(fullCalendarMonths>0){
-   kind=`Thuê ${fullCalendarMonths} tháng lịch (${days} ngày)`;
-   const hoursAfterFirstDay=Math.max(0,hours-22);
-   const fullDays=1+Math.floor(hoursAfterFirstDay/24);
-   const remainderHours=hoursAfterFirstDay%24;
-   base=fullDays*price.day;
-   discount=0;
-   const dailyRates=[];
-   let segmentStart=new Date(start);
-   for(let i=0;i<fullDays;i++){
-     const pct=rateForDate(segmentStart);
-     dailyRates.push(pct);
-     discount+=price.day*pct/100;
-     recordCharge(segmentStart,new Date(Math.min(end.getTime(),segmentStart.getTime()+(i===0?22:24)*3600000)),price.day,pct,price.day*pct/100,"Ngày đêm");
-     segmentStart=new Date(segmentStart.getTime()+(i===0?22:24)*3600000);
-   }
-   if(remainderHours>0){
-     const remainderEnd=new Date(segmentStart.getTime()+remainderHours*3600000);
-     const remainderClass=classifyRemainder(segmentStart,remainderEnd,remainderHours);
-     if(remainderClass==='night'){
-       extra=price.night;const pct=rateForDate(segmentStart);dailyRates.push(pct);discount+=extra*pct/100;recordCharge(segmentStart,remainderEnd,extra,pct,extra*pct/100,"Qua đêm");
-     }else if(remainderClass==='day'){
-       extra=price.day;const pct=rateForDate(segmentStart);dailyRates.push(pct);discount+=extra*pct/100;recordCharge(segmentStart,remainderEnd,extra,pct,extra*pct/100,"Ngày đêm");
-     }else{
-       extra=remainderHours*price.over;
-        recordCharge(segmentStart,remainderEnd,extra,0,0,'Giờ dư');
-     }
-   }
-   discountLabel=[...new Set(dailyRates)].map(p=>p+'%').join(' + ')+' · ưu đãi theo từng mốc tính phí';
  }else{
  // Khung qua đêm chính: từ 21:00 đến 10:00 hôm sau.
 
@@ -916,71 +924,49 @@ function calculateBookingPrice({start,end,price,adj=0,promoPrice=0,priorNightOcc
  const earlyHourlyException=priorNightOccupied && start.getHours()<8 && hours>=3 && hours<6;
  const lateNightCheckout=start.getHours()>=PRICING_POLICY.nightStartHour && end>=new Date(start.getFullYear(),start.getMonth(),start.getDate()+1) && end>new Date(start.getFullYear(),start.getMonth(),start.getDate()+1,PRICING_POLICY.nightEndHour);
  const overnightWindow=!lateNightCheckout && !earlyHourlyException && (isNightWindow(start,end)||(priorNightOccupied&&hours>=6&&hours<=12&&!earlyCheckinOutsideMorningWindow));
- if(overnightWindow){kind='Qua đêm';base=price.night;}
+ if(fullCalendarMonths>0)kind=`Thuê ${fullCalendarMonths} tháng lịch (${days} ngày)`;
+ else if(overnightWindow)kind='Qua đêm';
  else if(hours<=2){kind='2H';base=price.h2;}
  else if(hours<=3 && (start.getHours()>=8 || priorNightOccupied)){kind='3H';base=price.h3;}
  else if(hours<6 && (start.getHours()>=8 || (priorNightOccupied && hours>=3))){kind='Thuê theo giờ';base=price.h3;extra=Math.max(0,hours-3)*price.over;}
- else if(hours<6){kind='Ngày đêm';base=price.day;}
- else if(hours<=12){
-   const segmentClass=classifyRemainder(start,end,hours);
-   if(segmentClass==='night'){kind='Qua đêm';base=price.night;}
-   else {kind='Ngày đêm';base=price.day;}
- }
- else {
-   kind='Ngày đêm';
-   // Ngày đầu tính 22 giờ; mỗi ngày tiếp theo tính 24 giờ.
-   // Phần dư <6h: tính theo giờ (CS1+2: 30.000đ/h; CS3+4: 50.000đ/h).
-   // Phần dư từ 6h phân loại theo khung qua đêm của cơ sở.
-   const hoursAfterFirstDay=Math.max(0,hours-22);
-   const additionalFullDays=Math.floor(hoursAfterFirstDay/24);
-   const remainderHours=hoursAfterFirstDay-(additionalFullDays*24);
-   base=(1+additionalFullDays)*price.day;
-   if(remainderHours>0){
-     const remainderStart=new Date(start.getTime()+(22+additionalFullDays*24)*3600000);
-     const remainderEnd=new Date(remainderStart.getTime()+remainderHours*3600000);
-     const remainderClass=classifyRemainder(remainderStart,remainderEnd,remainderHours);
-     if(remainderClass==='night')extra=price.night;
-     else if(remainderClass==='hourly')extra=remainderHours*price.over;
-     else extra=price.day;
-   }
- }
+ else if(hours>=6 && hours<=12 && classifyRemainder(start,end,hours)==='night')kind='Qua đêm';
+ else kind='Ngày đêm';
+
+ // Dùng cùng cách tính cho qua đêm, ngày đêm và tháng lịch.
+ const labels=new Set();
+ const addPeriod=(from,to,type,asExtra=false)=>{
+   const current=periodRates(site,from,price);
+   const amount=current[type],saved=amount*current.pct/100;
+   if(asExtra)extra+=amount;else base+=amount;
+   discount+=saved;
+   labels.add(current.flat?'Đồng giá 400.000đ':current.pct+'%');
+   recordCharge(from,to,amount,current.pct,saved,type==='night'?'Qua đêm':'Ngày đêm');
+   if(current.flat)chargeSegments[chargeSegments.length-1].flat=true;
+ };
  if(kind==='Qua đêm'){
-   // Ưu đãi giá qua đêm căn cứ vào ngày bắt đầu tính phí.
-   const discPct=rateForDate(start);discountLabel=discPct+'%';
-   discount=base*discPct/100;
-   if(extra>=price.night)discount+=extra*discPct/100;
- }else if(kind==='Ngày đêm' && !kind.includes('tháng lịch')){
-   // Mỗi mốc giá ngày đêm được giảm theo ngày bắt đầu của khoảng tính phí:
-   // 22 giờ đầu tiên, sau đó từng khoảng 24 giờ. Giờ lẻ dưới 6 tiếng không giảm.
-   const dailyRates=[];discount=0;
-   const hoursAfterFirstDay=Math.max(0,hours-22);
-   const additionalFullDays=Math.floor(hoursAfterFirstDay/24);
-   const remainderHours=hoursAfterFirstDay-(additionalFullDays*24);
-   const firstPct=rateForDate(start);
-   dailyRates.push(firstPct);
-   discount+=price.day*firstPct/100;
-   recordCharge(start,new Date(Math.min(end.getTime(),start.getTime()+22*3600000)),price.day,firstPct,price.day*firstPct/100,"Ngày đêm");
-   let segmentStart=new Date(start.getTime()+22*3600000);
-   for(let i=0;i<additionalFullDays;i++){
-     const pct=rateForDate(segmentStart);
-     dailyRates.push(pct);
-     discount+=price.day*pct/100;
-     recordCharge(segmentStart,new Date(Math.min(end.getTime(),segmentStart.getTime()+24*3600000)),price.day,pct,price.day*pct/100,"Ngày đêm");
-     segmentStart=new Date(segmentStart.getTime()+24*3600000);
+   addPeriod(start,end,'night');
+   discountLabel=[...labels][0];
+ }else if(kind==='Ngày đêm'||fullCalendarMonths>0){
+   // Ngày đầu 22 giờ, các ngày tiếp theo 24 giờ. Giờ lẻ dưới 6 giờ không giảm.
+   const afterFirst=Math.max(0,hours-22);
+   const fullDays=1+Math.floor(afterFirst/24);
+   const remainderHours=afterFirst%24;
+   let cursor=new Date(start);
+   for(let i=0;i<fullDays;i++){
+     const next=new Date(Math.min(end.getTime(),cursor.getTime()+(i===0?22:24)*3600000));
+     addPeriod(cursor,next,'day');
+     cursor=next;
    }
    if(remainderHours>0){
-     const remainderEnd=new Date(segmentStart.getTime()+remainderHours*3600000);
-     const remainderClass=classifyRemainder(segmentStart,remainderEnd,remainderHours);
-     if(remainderClass==='hourly'){recordCharge(segmentStart,remainderEnd,extra,0,0,'Giờ dư');}
-     else if(remainderClass==='night' || remainderClass==='day'){
-       const pct=rateForDate(segmentStart);
-       dailyRates.push(pct);
-       discount+=(remainderClass==='night'?price.night:price.day)*pct/100;
-       recordCharge(segmentStart,remainderEnd,extra,pct,extra*pct/100,remainderClass==='night'?"Qua đêm":"Ngày đêm");
-     }
+     const type=classifyRemainder(cursor,end,remainderHours);
+     if(type==='hourly'){
+       extra=remainderHours*price.over;
+       recordCharge(cursor,end,extra,0,0,'Giờ dư');
+     }else addPeriod(cursor,end,type,true);
    }
-   discountLabel=[...new Set(dailyRates)].map(p=>p+'%').join(' + ')+(remainderHours>=6?' · ưu đãi theo từng mốc tính phí':'');
- }else if(!kind.startsWith('Thuê ') || !kind.includes('tháng lịch')){discountLabel='Không áp dụng';discount=0;}
+   const detailed=(fullCalendarMonths>0||remainderHours>=6)&&!chargeSegments.some(seg=>seg.flat);
+   discountLabel=[...labels].join(' + ')+(detailed?' · ưu đãi theo từng mốc tính phí':'');
+ }
  } // kết thúc nhánh tính giá thông thường hoặc gói khuyến mãi
  if(!chargeSegments.length){recordCharge(start,end,base+extra,base+extra?discount/(base+extra)*100:0,discount,kind);}
  else {
@@ -1000,19 +986,23 @@ function calculate(){
  if(!ci||!co){blank();$('duration').textContent='Nhập thời gian check-in và check-out.';return;}
  const start=new Date(ci),end=new Date(co),adj=readMoneyInput('manual');
  if(adj===null){blank();$('status').textContent='Phụ thu / giảm trừ phải là một số tiền hợp lệ.';return;}
- const price=rates[$('site').value]?.[$('type').value];
- const selectedPromo=document.querySelector('input[name="promoNight"]:checked')?.value||'0';
+ const site=$('site').value,price=rates[site]?.[$('type').value];
+ const selectedPromo=isCS4December(site,start)?'0':document.querySelector('input[name="promoNight"]:checked')?.value||'0';
  const promoPrice=selectedPromo==='custom'?readMoneyInput('promoCustomPrice',0):Number(selectedPromo);
  if(promoPrice===null){blank();$('status').textContent='Giá SALE phải là số tiền hợp lệ, không âm.';return;}
- const result=calculateBookingPrice({start,end,price,adj,promoPrice,priorNightOccupied:$('priorNightOccupied').checked});
+ const result=calculateBookingPrice({start,end,price,site,adj,promoPrice,priorNightOccupied:$('priorNightOccupied').checked});
  if(!result){blank();$('duration').textContent='Giờ check-out phải sau check-in.';$('status').textContent='Vui lòng kiểm tra lại thời gian và phòng.';return;}
  const {hours,days,kind,base,extra,discount,total}=result;
  $('discount').value=result.discountLabel;
  $('kindPill').textContent=kind;$('grand').textContent=money(total);$('duration').textContent=`${start.toLocaleString('vi-VN',{dateStyle:'medium',timeStyle:'short'})} → ${end.toLocaleString('vi-VN',{dateStyle:'medium',timeStyle:'short'})}`;
- $('kind').textContent=kind;$('base').textContent=money(base);$('extra').textContent=money(extra);$('saved').textContent='− '+money(discount);$('adjust').textContent=(adj>0?'+ ':adj<0?'− ':'')+money(Math.abs(adj));$('total').textContent=money(total);$('hours').textContent=hours.toLocaleString('vi-VN',{maximumFractionDigits:2});$('nights').textContent=days;$('perday').textContent=money(price.day);
+ $('kind').textContent=kind;$('base').textContent=money(base);$('extra').textContent=money(extra);$('saved').textContent='− '+money(discount);$('adjust').textContent=(adj>0?'+ ':adj<0?'− ':'')+money(Math.abs(adj));$('total').textContent=money(total);$('hours').textContent=hours.toLocaleString('vi-VN',{maximumFractionDigits:2});$('nights').textContent=days;$('perday').textContent=money(periodRates(site,start,price).day);
  currentPricingResult=result;
  renderChargeDetails(currentPricingResult);
  let message='Đã cập nhật phép tính.';
+ if(result.segments.some(seg=>seg.flat)){
+   const mixed=result.segments.some(seg=>!seg.flat&&(seg.label==='Qua đêm'||seg.label==='Ngày đêm'));
+   message=mixed?'Mỗi gói áp dụng giá của tháng bắt đầu gói. Xem chi tiết bên dưới.':'CS4 áp dụng đồng giá 400.000đ mỗi gói trong tháng 12/2026.';
+ }
  if(promoPrice>0){
    const sale=saleWindow(start);
    if(end>sale.latestCheckout){
@@ -1030,7 +1020,7 @@ function calculate(){
 
 function renderChargeDetails(result){
  const fmt=d=>d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
- $('chargeDetails').innerHTML='<div class="segment-list">'+result.segments.map(seg=>'<div class="segment-item"><b>'+seg.label+'</b><span>'+fmt(seg.start)+' → '+fmt(seg.end)+'</span><div class="segment-money"><span>'+money(seg.fee)+(seg.pct?' · Giảm '+Number(seg.pct.toFixed(2))+'%':' · Không giảm')+'</span><strong>'+money(seg.fee-seg.discount)+'</strong></div></div>').join('')+'</div><p class="segment-adjust">Ưu đãi tổng làm tròn xuống 1.000đ. Giờ lẻ giữ nguyên cách tính theo thời lượng thực tế.</p>';
+ $('chargeDetails').innerHTML='<div class="segment-list">'+result.segments.map(seg=>'<div class="segment-item"><b>'+seg.label+'</b><span>'+fmt(seg.start)+' → '+fmt(seg.end)+'</span><div class="segment-money"><span>'+money(seg.fee)+(seg.flat?' · Đồng giá':seg.pct?' · Giảm '+Number(seg.pct.toFixed(2))+'%':' · Không giảm')+'</span><strong>'+money(seg.fee-seg.discount)+'</strong></div></div>').join('')+'</div><p class="segment-adjust">Ưu đãi tổng làm tròn xuống 1.000đ. Giờ lẻ giữ nguyên cách tính theo thời lượng thực tế.</p>';
 }
 function requirePricing(){
  calculate();
@@ -1040,7 +1030,7 @@ function requirePricing(){
 }
 
 $('site').addEventListener('change',refreshRooms);$('room').addEventListener('change',calculate);['checkin','checkout','manual'].forEach(id=>$(id).addEventListener('input',calculate));$('priorNightOccupied').addEventListener('change',calculate);document.querySelectorAll('input[name="promoNight"]').forEach(el=>el.addEventListener('change',calculate));$('promoCustomPrice').addEventListener('change',()=>{const custom=document.querySelector('input[name="promoNight"][value="custom"]');custom.checked=true;calculate();});
-$('reset').addEventListener('click',()=>{$('checkin').value='';$('checkout').value='';$('priorNightOccupied').checked=false;$('discount').value='Tự động theo ngày';$('manual').value='0';document.querySelector('input[name="promoNight"][value="0"]').checked=true;$('promoCustomPrice').value='300000';blank();syncPaymentOverview();$('status').textContent='Đã làm mới thông tin thời gian.';});
+$('reset').addEventListener('click',()=>{$('checkin').value='';$('checkout').value='';$('priorNightOccupied').checked=false;$('discount').value='Tự động theo ngày';$('manual').value='0';document.querySelector('input[name="promoNight"][value="0"]').checked=true;$('promoCustomPrice').value='300000';blank();syncPaymentOverview();renderRates();$('status').textContent='Đã làm mới thông tin thời gian.';});
 
 // Mỗi phiếu lấy mã QR và thông tin người nhận cùng lúc, trước khi tải ảnh.
 const mbPayment=Object.freeze({
@@ -1300,7 +1290,12 @@ function buildPricingNote(result){
    lines.push('T2–T5 & CN: Giảm 20% | T6–T7: Giảm 10%');
    lines.push('Thời gian áp dụng: 01/11–30/11/2026');lines.push('');
  }
- const chargeDates=segments.filter(seg=>seg.label==='Qua đêm'||seg.label==='Ngày đêm').map(seg=>seg.start);
+ if(segments.some(seg=>seg.flat)){
+   lines.push('CS4 · 209 ĐỘI CẤN · 01–31/12/2026');
+   lines.push('Qua đêm và ngày đêm đồng giá 400.000đ mỗi gói, không giảm thêm.');
+   lines.push('');
+ }
+ const chargeDates=segments.filter(seg=>!seg.flat&&(seg.label==='Qua đêm'||seg.label==='Ngày đêm')).map(seg=>seg.start);
  const hasJanuary=chargeDates.some(isJanuary2027);
  const hasStandard=chargeDates.some(d=>d.getTime()>=STANDARD_DISCOUNT_START&&!isJanuary2027(d));
  if(hasJanuary){
@@ -1310,8 +1305,8 @@ function buildPricingNote(result){
    lines.push('');
  }
  if(hasStandard){
-   lines.push('ƯU ĐÃI MẶC ĐỊNH · CẢ 4 CƠ SỞ');
-   lines.push('Tháng 12/2026 và từ 01/02/2027');
+   lines.push('ƯU ĐÃI MẶC ĐỊNH');
+   lines.push('CS1–CS3 trong tháng 12/2026 và cả 4 cơ sở từ 01/02/2027');
    lines.push('T2–T5 và CN giảm 15% | T6 giảm 5% | T7 đúng giá');
    lines.push('');
  }
@@ -1329,7 +1324,7 @@ function buildPricingNote(result){
  segments.forEach((seg,i)=>{
    const h=((seg.end-seg.start)/3600000).toLocaleString('vi-VN',{maximumFractionDigits:2});
    const pct=Number(seg.pct.toFixed(6)).toLocaleString('vi-VN',{maximumFractionDigits:6});
-   lines.push((seg.label.startsWith('Phụ thu SALE')?'Phụ thu':'Ngày '+(i+1))+' ('+weekdayName(seg.start)+'): '+fmtTime(seg.start)+' '+fmtDate(seg.start)+' - '+fmtTime(seg.end)+' '+fmtDate(seg.end)+': ('+h+'h) '+seg.label+' | '+fmtMoney(seg.fee)+' - giảm '+pct+'% = '+fmtMoney(seg.fee-seg.discount));
+   lines.push((seg.label.startsWith('Phụ thu SALE')?'Phụ thu':'Ngày '+(i+1))+' ('+weekdayName(seg.start)+'): '+fmtTime(seg.start)+' '+fmtDate(seg.start)+' - '+fmtTime(seg.end)+' '+fmtDate(seg.end)+': ('+h+'h) '+seg.label+' | '+(seg.flat?'Đồng giá '+fmtMoney(seg.fee):fmtMoney(seg.fee)+' - giảm '+pct+'% = '+fmtMoney(seg.fee-seg.discount)));
  });
  lines.push('');lines.push('Tổng giá: '+fmtMoney(base+extra));
  lines.push('Ưu đãi (làm tròn xuống 1.000đ): -'+fmtMoney(discount));
@@ -1363,29 +1358,37 @@ function refreshExtensionRooms(){
  updateExtensionRoomType();updateExtension();
 }
 function updateExtensionRoomType(){const site=$('extSite').value,room=$('extRoom').value; $('extRoomType').value=(roomMap[site]||{})[room]||'—';}
-function calculateExtensionPrice({start,end,roomRate,roomType}){
+function calculateExtensionPrice({start,end,roomRate,roomType,site}){
  const hours=(end-start)/3600000;
  if(!Number.isFinite(hours)||hours<=0||!roomRate)return null;
- const dayRate=roomRate.day,overRate=roomRate.over;
- let fee=0,dayCount=0,extraHours=0,extraFee=0,extraType='',pricingType='',discountAmount=0,discountRate=rateForDate(start,'extension')/100;
+ const initial=periodRates(site,start,roomRate,'extension');
+ const dayRate=initial.day,overRate=roomRate.over;
+ let fee=0,dayCount=0,extraHours=0,extraFee=0,extraType='',pricingType='',discountAmount=0,discountRate=initial.pct/100;
  const lines=[];
  if(hours<6){
    extraHours=Math.ceil(hours);extraFee=extraHours*roomRate.extra;fee=extraFee;
    extraType=extraHours+' giờ làm tròn lên × '+money(roomRate.extra);pricingType='Gia hạn sát giờ trả (không giảm giá)';
    lines.push(extraType+' = '+money(fee));
  }else if(hours<=12 || isNightWindow(start,end)){
-   discountAmount=Math.floor(roomRate.night*discountRate/1000)*1000;fee=roomRate.night-discountAmount;
-   pricingType='Giá qua đêm';lines.push('Giá qua đêm: '+money(roomRate.night));
-   lines.push('Giảm '+Math.round(discountRate*100)+'%: −'+money(discountAmount));
+   discountAmount=Math.floor(initial.night*discountRate/1000)*1000;fee=initial.night-discountAmount;
+   pricingType='Giá qua đêm';
+   if(initial.flat)lines.push('CS4 · Qua đêm đồng giá '+money(initial.night));
+   else{
+     lines.push('Giá qua đêm: '+money(initial.night));
+     lines.push('Giảm '+Math.round(discountRate*100)+'%: −'+money(discountAmount));
+   }
  }else{
    dayCount=1+Math.floor(Math.max(0,hours-22)/24);
    extraHours=Math.max(0,hours-22)%24;
-   let cursor=new Date(start),rawDiscount=0;
+   let cursor=new Date(start),rawDiscount=0,daySubtotal=0;
    const fmt=d=>d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
    for(let i=0;i<dayCount;i++){
      const segmentEnd=new Date(Math.min(end.getTime(),cursor.getTime()+(i===0?22:24)*3600000));
-     const pct=rateForDate(cursor),saved=dayRate*pct/100;rawDiscount+=saved;
-     lines.push('Ngày '+(i+1)+' ('+(i===0?'22 giờ đầu':'24 giờ tiếp theo')+'): '+fmt(cursor)+' → '+fmt(segmentEnd)+' | '+money(dayRate)+' − '+pct+'% = '+money(dayRate-saved));
+     const current=periodRates(site,cursor,roomRate);
+     const pct=current.pct,amount=current.day,saved=amount*pct/100;
+     daySubtotal+=amount;rawDiscount+=saved;
+     const detail=current.flat?'CS4 · Đồng giá '+money(amount):money(amount)+' − '+pct+'% = '+money(amount-saved);
+     lines.push('Ngày '+(i+1)+' ('+(i===0?'22 giờ đầu':'24 giờ tiếp theo')+'): '+fmt(cursor)+' → '+fmt(segmentEnd)+' | '+detail);
      cursor=segmentEnd;
    }
    if(extraHours>0){
@@ -1394,16 +1397,17 @@ function calculateExtensionPrice({start,end,roomRate,roomType}){
        extraFee=extraHours*overRate;extraType=extraHours.toLocaleString('vi-VN',{maximumFractionDigits:2})+' giờ dư × '+money(overRate)+'/giờ (không giảm giá)';
        lines.push(extraType+' = '+money(extraFee));
      }else{
-       extraFee=kind==='night'?roomRate.night:dayRate;
-       const pct=rateForDate(cursor),saved=extraFee*pct/100;rawDiscount+=saved;
+       const current=periodRates(site,cursor,roomRate);
+       extraFee=current[kind];
+       const pct=current.pct,saved=extraFee*pct/100;rawDiscount+=saved;
        extraType=kind==='night'?'Giờ dư tính giá qua đêm':'Giờ dư tính giá ngày đêm';
-       lines.push(extraType+': '+money(extraFee)+' − '+pct+'% = '+money(extraFee-saved));
+       lines.push(extraType+': '+(current.flat?'Đồng giá '+money(extraFee):money(extraFee)+' − '+pct+'% = '+money(extraFee-saved)));
      }
    }
    discountAmount=Math.floor(rawDiscount/1000)*1000;
-   fee=Math.max(0,dayCount*dayRate+extraFee-discountAmount);
+   fee=Math.max(0,daySubtotal+extraFee-discountAmount);
    pricingType='Ngày đầu 22 giờ + '+Math.max(0,dayCount-1)+' ngày × 24 giờ'+(extraHours>0?' + '+extraType:'');
-   lines.push('Tổng giá: '+money(dayCount*dayRate+extraFee));
+   lines.push('Tổng giá: '+money(daySubtotal+extraFee));
    lines.push('Ưu đãi (làm tròn xuống 1.000đ): −'+money(discountAmount));
  }
  lines.push('TỔNG CỘNG: '+money(fee));
@@ -1419,7 +1423,7 @@ function updateExtension(){
  if(!Number.isFinite(hours)||hours<=0){hoursEl.value='Thời gian không hợp lệ';feeEl.value='—';$('extensionTimeDetail').textContent='Vui lòng kiểm tra lại thời gian';$('extensionFeeDetail').textContent='Chưa thể tính phí';return null;}
  const site=$('extSite').value,room=$('extRoom').value,roomType=(roomMap[site]||{})[room],roomRate=(rates[site]||{})[roomType];
  if(!roomRate){hoursEl.value='—';feeEl.value='Chưa có giá';$('extensionFeeDetail').textContent='Vui lòng chọn cơ sở và phòng hợp lệ.';return null;}
- const result=calculateExtensionPrice({start,end,roomRate,roomType});
+ const result=calculateExtensionPrice({start,end,roomRate,roomType,site});
  const {fee,lines}=result;
  hoursEl.value=hours.toLocaleString('vi-VN',{maximumFractionDigits:2})+' giờ';feeEl.value=money(fee);
  const fmtTime=d=>d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',hour12:false});
@@ -1627,6 +1631,33 @@ document.querySelectorAll('.side-link').forEach(link=>link.addEventListener('cli
 })();
 </script>
 
+<script id="house-rules-controller">
+(()=>{
+ const messages={
+   copyHouseRules:{lang:'vi',name:'tiếng Việt',text:"🏡 NỘI QUY LƯU TRÚ | SUN HOMESTAY\n\nAnh/chị vui lòng lưu ý 5 điều khi ở tại Sun nhé!\n\n1. Không hút thuốc hoặc sử dụng chất kích thích trong phòng.\n2. Không tổ chức hoặc tham gia cờ bạc dưới mọi hình thức.\n3. Nếu làm hỏng đồ đạc, vui lòng bồi thường theo giá trị thiệt hại (VNĐ).\n4. Giữ yên tĩnh, không làm ồn sau 22h.\n5. Giữ gìn vệ sinh và dọn dẹp phòng trước khi trả phòng.\n\nCảm ơn anh/chị đã hợp tác. Chúc anh/chị có kỳ nghỉ thật thoải mái! 💛\n☎️ Hỗ trợ 0975.758.403"},
+   copyHouseRulesEn:{lang:'en',name:'tiếng Anh',text:"🏡 SUN HOMESTAY | HOUSE RULES\n\nPlease keep these five rules in mind during your stay.\n\n1. No smoking or use of stimulants in the room.\n2. Do not organize or take part in any form of gambling.\n3. If you damage any property, please cover the cost of the damage in VND.\n4. Please keep quiet after 10 PM.\n5. Keep the room clean and tidy up before check-out.\n\nThank you for your cooperation. Enjoy your stay! 💛\n☎️ Guest support 0975.758.403"}
+ };
+ const manual=$('houseRulesManual');
+ $('qrPanel').addEventListener('click',event=>{
+   if(event.target.closest('button'))manual.hidden=true;
+ },true);
+ for(const [id,rule] of Object.entries(messages)){
+   $(id).addEventListener('click',async()=>{
+     const copied=await copyTextWithStatus(rule.text,
+       'Đã sao chép nội quy '+rule.name+'. Dán vào Zalo hoặc Messenger để gửi khách.',
+       {failureMessage:'Hãy chọn Sao chép trên phần nội quy '+rule.name+' bên dưới.'});
+     if(!copied){
+       manual.lang=rule.lang;
+       manual.value=rule.text;
+       manual.hidden=false;
+       manual.focus();
+       manual.select();
+       manual.setSelectionRange(0,manual.value.length);
+     }
+   });
+ }
+})();
+</script>
 <script id="booking-policy-controller">
 (()=>{
  const text="QUY ĐỊNH ĐẶT PHÒNG – SUN HOMESTAY\n\n• Tiền cọc dùng để giữ phòng. Nếu Quý khách không đến nhận phòng theo lịch đã đặt, Homestay xin phép giữ lại tiền cọc.\n• Quý khách được thay đổi phòng hoặc ngày lưu trú 01 lần nếu báo trước giờ check-in ít nhất 24 giờ.\n• Nếu báo trước giờ check-in dưới 24 giờ, Homestay không hỗ trợ thay đổi phòng hoặc ngày lưu trú.\n• Check-in sớm: phụ thu 80.000đ/giờ. Check-out muộn: phụ thu 80.000đ/giờ.";
@@ -1637,9 +1668,11 @@ document.querySelectorAll('.side-link').forEach(link=>link.addEventListener('cli
 </script>
 
 <style>
-#qrPanel .quick-grid #copyBookingPolicy:only-child,#qrPanel .quick-grid #copyBookingPolicy:last-child{grid-column:1/-1}
-@media(min-width:761px){#qrPanel .quick-grid #copyBookingPolicy:not(:last-child){grid-column:span 2}}
-@media(max-width:760px){#qrPanel .quick-grid #copyBookingPolicy:not(:last-child){grid-column:auto}}
+@media(min-width:761px){#qrPanel .quick-grid [data-open-local-tools]{grid-column:1/-1}}
+@media(max-width:760px){#qrPanel .quick-grid #copyHouseRulesEn:last-child{grid-column:1/-1}}
+#houseRulesManual[hidden]{display:none}
+#houseRulesManual{width:100%;min-height:190px;resize:vertical;background:#f8fbff;color:#274864;padding:12px;margin-top:8px;font:inherit;font-size:14px;line-height:1.5;border:1px solid #c9d9e6;border-radius:9px}
+#qrPanel #copystatus.error{color:#a64132}
 .route-preview{position:relative;display:grid;place-items:center;border-radius:12px;background:#10283f;overflow:hidden}
 .route-preview img{width:100%;height:min(52dvh,490px);object-fit:contain;display:block}
 .route-preview span{position:absolute;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;color:#193b60;box-shadow:0 2px 18px #10283f45}
