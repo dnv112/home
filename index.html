@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="robots" content="noindex,nofollow,noarchive"/>
 <meta name="theme-color" content="#143657"/>
-<title>Sun Homestay | Đặt phòng & Tính tiền</title>
+<title>Sun Homestay V4 | Đặt phòng & Tính tiền</title>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4b942'/%3E%3Cpath d='M8 29 32 9 56 29' fill='none' stroke='%233c2b13' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M15 27v27h34V27L32 13Z' fill='%23fffaf0' stroke='%233c2b13' stroke-width='3' stroke-linejoin='round'/%3E%3Crect x='26' y='37' width='12' height='17' rx='2' fill='%23c88719'/%3E%3Crect x='18' y='32' width='7' height='7' rx='1' fill='%2395c8e8'/%3E%3Crect x='39' y='32' width='7' height='7' rx='1' fill='%2395c8e8'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 
 <style id="sun-homestay-styles">
@@ -837,6 +837,26 @@ body:has(#foodDialog[open]){overflow:hidden}
  #foodDialog h2{font-size:15px;margin:0}
  #foodInfo{margin:3px 0 5px}
 }
+#foodDialog .food-actions{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr) minmax(0,1fr)}
+#foodDialog .food-actions .btn{min-width:0;line-height:1.25}
+#foodDownload{background:#ffdc92;color:#503109;border-color:#edc472;gap:7px}
+#foodDownload:enabled:hover{background:#ffd078}
+#foodDownload svg{width:18px;height:18px;flex:none}
+#foodPreviewBtn{border:0;text-decoration:underline;text-underline-offset:2px;background:transparent;color:#19577d;padding:2px 4px;white-space:nowrap;font-weight:700;font-size:inherit}
+#foodImageDialog{width:min(620px,calc(100vw - 20px));padding:0;max-width:none;border-radius:14px;border:0;box-shadow:0 18px 80px #0a203452;margin:auto;background:#fffdf8;max-height:96vh;max-height:96dvh;color:#183d35}
+#foodImageDialog::backdrop{background:#061b2ad9}
+#foodImageDialog .image-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px;padding:10px 14px;line-height:1.4}
+#foodImageDialog img{display:block;width:100%;height:auto;max-height:calc(96vh - 88px);max-height:calc(96dvh - 88px);object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#foodImageClose{background:#174f42;color:#fff;font-weight:600;border-radius:8px;min-height:38px;min-width:70px;border:0}
+@media(max-width:540px){
+ #foodDialog .food-actions{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.93fr);gap:6px}
+ #foodDownload{gap:4px}
+ #foodDownload svg{width:16px;height:16px}
+}
+@media(max-width:360px){
+ #foodDownload svg{display:none}
+ #foodDialog .food-actions{grid-template-columns:1.4fr 1fr 1fr;gap:4px}
+}
 </style>
 <dialog id="foodDialog" aria-labelledby="foodTitle">
   <div class="food-top">
@@ -846,13 +866,18 @@ body:has(#foodDialog[open]){overflow:hidden}
   <div id="foodList"></div>
   <div class="food-foot">
     <div class="food-totals"><span id="foodCount">Tiền đồ</span><strong id="foodTotal" aria-live="polite">0 ₫</strong><button id="foodClear" type="button">Xóa chọn</button></div>
-    <div id="foodInfo" role="status"></div>
+    <div id="foodInfo" role="status"><span id="foodNotice"></span> <button type="button" id="foodPreviewBtn" hidden>Xem ảnh</button></div>
     <textarea id="foodCopyFallback" aria-label="Sao chép tiền đồ thủ công" readonly hidden></textarea>
     <div class="food-actions">
       <button id="foodCopy" type="button" class="btn secondary">Sao chép tiền đồ</button>
+      <button id="foodDownload" type="button" class="btn" disabled title="Tải ảnh riêng các món đang chọn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Tải ảnh</button>
       <button id="foodApply" type="button" class="btn">Áp dụng</button>
     </div>
   </div>
+</dialog>
+<dialog id="foodImageDialog" aria-label="Ảnh phiếu tiền đồ">
+  <div class="image-bar"><span>Nhấn giữ ảnh trên điện thoại hoặc nhấp chuột phải trên máy tính để lưu.</span><button id="foodImageClose" type="button" autofocus>Đóng</button></div>
+  <img id="foodImageResult" alt="Phiếu tiền đồ">
 </dialog>
 
 <script>
@@ -1161,6 +1186,150 @@ function resetFood(){
  chosenFood=foodOrder({});
  showFoodOverview();
 }
+// Phiếu riêng lấy trực tiếp các món trong cửa sổ đang mở.
+function foodSlipCanvas(order,site,room){
+ const width=1080,header=278,tableTop=header+96;
+ const rows=order.items.map(item=>({item,h:item.free?166:128}));
+ const end=tableTop+rows.reduce((sum,row)=>sum+row.h,0);
+ const height=end+274;
+ const canvas=document.createElement('canvas');
+ canvas.width=width*2;canvas.height=height*2;
+ const c=canvas.getContext('2d');
+ if(!c)throw new Error('Không có Canvas 2D.');
+ c.scale(2,2);
+ c.lineJoin='round';c.lineCap='round';
+ const pine='#133f36',gold='#ffd07b',paper='#fffdf8',ink='#153a34',muted='#49695f';
+ const text=(str,x,y,size,weight,color,max,align='left',spacing=0)=>{
+  str=String(str);
+  c.textBaseline='alphabetic';c.textAlign=align;c.fillStyle=color;
+  if('letterSpacing' in c)c.letterSpacing=spacing+'px';
+  do {
+   c.font=weight+' '+size+'px Inter, "Segoe UI", Roboto, Arial, sans-serif';
+   if(c.measureText(str).width<=max)break;
+   size--;
+  }while(size>=18);
+  c.fillText(str,x,y,max);
+ };
+ const path=(d,fill,stroke,w=1)=>{
+  const p=new Path2D(d);
+  if(fill){c.fillStyle=fill;c.fill(p)}
+  if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke(p)}
+ };
+ const circle=(x,y,r,color)=>{
+  c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill();
+ };
+ const rect=(x,y,w,h,r,color)=>{
+  c.fillStyle=color;c.beginPath();
+  if(c.roundRect)c.roundRect(x,y,w,h,r);
+  else{
+   c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);
+   c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
+  }
+  c.fill();
+ };
+ function symbol(d,x,y,size,color,stroke=1.7){
+  c.save();c.translate(x,y);c.scale(size/24,size/24);path(d,null,color,stroke);c.restore();
+ }
+ function rule(x,y,x2,color,w=2){
+  c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(x2,y);c.stroke();
+ }
+ c.fillStyle=paper;c.fillRect(0,0,width,height);
+ // Dải màu và nét vẽ nhận diện của Sun.
+ c.save();
+ c.beginPath();c.rect(0,0,width,header);c.clip();
+ const sky=c.createLinearGradient(360,10,1040,320);
+ sky.addColorStop(0,'#113f36');sky.addColorStop(.6,'#215749');sky.addColorStop(1,'#447961');
+ c.fillStyle=sky;c.fillRect(0,0,width,header);
+ const glow=c.createRadialGradient(876,125,52,876,125,218);
+ glow.addColorStop(0,'#ffcb7045');glow.addColorStop(1,'#ffcb7000');
+ c.fillStyle=glow;c.fillRect(650,0,430,278);
+ for(const r of [94,122,151,182]){
+  c.beginPath();c.arc(876,125,r,0,Math.PI*2);c.strokeStyle='#ffe4a42a';c.lineWidth=1.6;c.stroke();
+ }
+ const sun=c.createLinearGradient(0,55,0,199);
+ sun.addColorStop(0,'#ffe6a4');sun.addColorStop(1,'#f7ab50');
+ circle(876,125,71,sun);
+ path('M670 278 Q754 189 788 174 Q849 169 928 138 Q997 109 1080 121 V278H670Z','#93ad80');
+ path('M712 214 Q778 175 827 181 Q878 188 920 196 Q992 203 1080 165V278H712Z','#618e71');
+ path('M560 278 Q669 262 741 223 Q829 175 925 173 Q1007 167 1080 120 V278Z','#3f7861');
+ path('M712 278 Q767 235 844 223 Q949 205 1080 169V278Z','#245948');
+ path('M556 278 Q651 264 732 245 Q861 215 952 238 Q1040 258 1080 218 V280H556Z','#153f36');
+ function tree(x,y,s,col){
+  c.save();c.translate(x,y);c.scale(s,s);
+  path('M-2 0V-15L-26-12L-11-34L-21-30L-8-54L-15-50L0-87L15-50L8-54L21-30L11-34L26-12L2-15V0Z',col);
+  c.restore();
+ }
+ for(const [x,y,s] of [[729,250,.68],[764,246,.98],[792,242,.65],[998,219,.97],[1033,219,1.58],[1071,229,1.19]])tree(x,y,s,'#194a3e');
+ // Mái nhà, cửa kính và ô cửa sổ sáng đèn.
+ path('M818 229V188L863 135L924 166V225Z','#ffdf9d');
+ path('M890 220V178L969 187V231Z','#b7773b');
+ path('M928 147V127H941V163Z','#143e33');
+ path('M863 131L941 140L986 194L902 187Z','#173f34');
+ path('M863 131L941 140L986 194M905 187L986 194',null,'#ffdc92',3.4);
+ for(let n=1;n<=5;n++)path('M'+(868+12*n)+' '+(135+n*1.32)+'l36 48',null,'#47735a',1.8);
+ path('M804 197L863 130L914 190M817 190V231H903V185M863 137V232M839 162V230M884 164V232M818 189H902M840 165H883',null,'#143e34',5);
+ path('M804 193L863 128L914 186',null,'#ffd17b',3.5);
+ path('M926 196H951V221H926Z','#ffe1a4','#153f36',4);
+ path('M938 196V221M926 207H951',null,'#153f36',2.5);
+ path('M711 278 Q810 209 954 222 Q1020 226 1080 248V280Z','#11392f');
+ tree(1009,263,1.28,'#103b32');tree(1058,268,1.8,'#103b32');tree(799,261,.94,'#103b32');
+ path('M847 225Q892 230 861 244Q838 255 912 278H967Q856 253 884 241Q905 228 862 225Z','#d9ac61');
+ path('M706 96q12 -5 22 4q6 -13 20 -13M753 67q9 -4 16 3q4 -10 14 -10M751 120q7 -3 13 2q4 -7 11 -7',null,'#ffe7ae',3);
+ for(const [x,y,s] of [[995,52,1],[672,61,.72],[956,99,.55]]){
+  c.save();c.translate(x,y);c.scale(s,s);path('M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10',gold);c.restore();
+ }
+ c.restore();
+ // Biểu tượng mặt trời.
+ c.save();c.translate(82,71);
+ path('M-19 0A19 19 0 0 1 19 0M-27 0H27M-15 8H15',null,gold,3.6);
+ for(let i=-3;i<=3;i++){
+  c.save();c.rotate(i*Math.PI/8);path('M0-26V-33',null,gold,3.5);c.restore();
+ }
+ c.restore();
+ text('SUN HOMESTAY',130,77,33,700,gold,450,'left',3.5);
+ text('Đồ ăn & nước uống',48,164,66,700,paper,630,'left',-1.5);
+ symbol('M20 10C20 15 12 22 12 22S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0',49,196,39,gold,1.8);
+ text(site,98,228,33,400,'#f6f5e9',320);
+ if(room){
+  path('M439 200V232',null,'#8ba89a',2);
+  symbol('M3 21h18M5 21V4h14v17M13 13h2',465,196,39,gold,1.8);
+  text('Phòng '+room,514,228,33,700,paper,192);
+ }
+ c.fillStyle='#f4bf69';c.fillRect(0,header-5,width,5);
+ // Giữ cố định bốn cột khi đổi món.
+ const xQty=525,xPrice=780,xAmount=1030;
+ c.fillStyle='#eff3ec';c.fillRect(0,header,width,96);
+ text('Món đã dùng',50,header+60,32,700,muted,350);
+ text('Số lượng',xQty,header+60,32,700,muted,165,'center');
+ text('Đơn giá',xPrice,header+60,32,700,muted,175,'right');
+ text('Thành tiền',xAmount,header+60,32,700,muted,225,'right');
+ let y=tableTop;
+ for(const {item:p,h} of rows){
+  const mid=y+(p.free?58:64);
+  rect(48,mid-36,72,72,20,p.bg);
+  symbol(p.icon,60,mid-24,48,p.color,1.75);
+  text(p.name,138,mid+13,36,700,ink,299);
+  text(p.qty+' '+p.unit,xQty,mid+13,36,400,ink,145,'center');
+  text(foodMoney(p.price),xPrice,mid+13,36,400,ink,172,'right');
+  text(foodMoney(p.amount),xAmount,mid+13,39,700,ink,220,'right');
+  if(p.free){
+   const note=p.free+' chai miễn phí'+(p.charged?'  ·  '+p.charged+' chai tính tiền':'');
+   text(note,138,y+129,30,400,'#276950',885);
+  }
+  y+=h;
+  if(y<end)rule(50,y,1030,'#e1e7de');
+ }
+ c.setLineDash([9,10]);rule(50,end+3,1030,'#b4c8ba',2.6);c.setLineDash([]);
+ const top=end+36;
+ rect(46,top,988,146,25,pine);
+ text('Tổng tiền',88,top+88,45,700,paper,314);
+ text(foodMoney(order.total),989,top+98,71,700,gold,553,'right',-1);
+ const foot=end+238;
+ symbol('M12 21C9 18 2 13 2 8a5.6 5.6 0 0 1 10-3a5.6 5.6 0 0 1 10 3c0 5-7 10-10 13Z',231,foot-28,36,'#bc7d31',2);
+ text('Cảm ơn bạn đã chọn Sun Homestay!',560,foot,30,400,muted,557,'center');
+ return canvas;
+}
+
 function initializeFood(){
  const dialog=$('foodDialog'),list=$('foodList');
  list.innerHTML=FOOD_MENU.map(p=>{
@@ -1194,12 +1363,15 @@ function initializeFood(){
    const n=order?.items.length||0;
    $('foodApply').disabled=!order;
    $('foodCopy').disabled=!n;
+   $('foodDownload').disabled=!n;
+   $('foodPreviewBtn').hidden=true;
+   if($('foodImageResult').getAttribute?.('src'))$('foodImageResult').removeAttribute('src');
    $('foodClear').disabled=!!order&&!n;
    $('foodCount').textContent=n?'Tiền đồ · '+n+' món':'Tiền đồ';
    $('foodTotal').textContent=order?money(order.total):'—';
    $('foodInfo').classList.toggle('error',!order);
    $('foodCopyFallback').hidden=true;
-   $('foodInfo').textContent=!order?'Nhập số lượng nguyên từ 0 trở lên.':'Bấm Áp dụng để cộng tiền đồ vào hóa đơn phòng.';
+   $('foodNotice').textContent=!order?'Nhập số lượng nguyên từ 0 trở lên.':'Bấm Áp dụng để cộng tiền đồ vào hóa đơn phòng.';
    return order;
  }
  function loadOrder(order){
@@ -1236,13 +1408,65 @@ function initializeFood(){
    calculate();
    dialog.close();
  });
+ const preview=$('foodImageDialog'),picture=$('foodImageResult');
+ $('foodImageClose').addEventListener('click',()=>preview.close());
+ $('foodPreviewBtn').addEventListener('click',()=>{
+   if(picture.getAttribute('src'))preview.showModal();
+ });
+ dialog.addEventListener('close',()=>{
+   if(!dialog.open)picture.removeAttribute('src');
+ });
+ $('foodDownload').addEventListener('click',()=>{
+   const order=refresh();
+   if(!order?.items.length)return;
+   const site=$('site').value,room=$('room').value;
+   const name=siteNames[site]||'Sun Homestay';
+   const info=$('foodNotice');
+   try{
+     const canvas=foodSlipCanvas(order,name,room);
+     const png=canvas.toDataURL('image/png');
+     if(!png.startsWith('data:image/png;base64,'))throw new Error('PNG trống');
+     picture.src=png;
+     picture.alt=[name,room?'Phòng '+room:'',...foodLines(order),'Tổng tiền '+foodMoney(order.total)].filter(Boolean).join('. ');
+     $('foodPreviewBtn').hidden=false;
+     const link=document.createElement('a');
+     const branch=name.split(' · ')[0].replace(/[^a-z0-9]/gi,'');
+     link.download=['Sun-Homestay','tien-do',branch,room&&'P'+room,order.total+'d'].filter(Boolean).join('-')+'.png';
+     if('download' in link){
+       // Dùng URL ngắn cho tệp tải xuống, giữ ảnh xem trước để có thể lưu thủ công.
+       link.href=png;
+       if(typeof URL!=='undefined'&&URL.createObjectURL&&typeof atob==='function'){
+         const bytes=atob(png.slice(png.indexOf(',')+1));
+         const data=new Uint8Array(bytes.length);
+         for(let i=0;i<bytes.length;i++)data[i]=bytes.charCodeAt(i);
+         const url=URL.createObjectURL(new Blob([data],{type:'image/png'}));
+         link.href=url;
+         setTimeout(()=>URL.revokeObjectURL(url),60000);
+       }
+       link.hidden=true;
+       dialog.appendChild(link);
+       try{link.click();}finally{link.remove();}
+       info.textContent='Đã tạo ảnh '+foodMoney(order.total)+'.';
+     }else{
+       info.textContent='Ảnh đã sẵn sàng.';
+       preview.showModal();
+     }
+   }catch(err){
+     if(!$('foodPreviewBtn').hidden){
+       info.textContent='Bấm Xem ảnh để lưu thủ công.';
+     }else{
+       info.textContent='Chưa xuất được ảnh. Vui lòng thử lại hoặc sao chép tiền đồ.';
+       $('foodInfo').classList.add('error');
+     }
+   }
+ });
  $('foodCopy').addEventListener('click',async()=>{
    const order=refresh();
    if(!order?.items.length)return;
    const msg=['SUN HOMESTAY · ĐỒ ĂN & NƯỚC UỐNG',$('foodLocation').textContent,'',...foodLines(order),'','Tổng tiền đồ · '+foodMoney(order.total),'Cảm ơn anh/chị!'].join('\n');
    const field=$('foodCopyFallback');
    field.hidden=false;
-   const ok=await copyTextWithStatus(msg,'Đã sao chép riêng tiền đồ. Bấm Áp dụng nếu muốn cộng vào hóa đơn.',{field,status:$('foodInfo'),failureMessage:'Chọn Sao chép trong ô bên dưới để gửi khách.'});
+   const ok=await copyTextWithStatus(msg,'Đã sao chép riêng tiền đồ. Bấm Áp dụng nếu muốn cộng vào hóa đơn.',{field,status:$('foodNotice'),failureMessage:'Chọn Sao chép trong ô bên dưới để gửi khách.'});
    field.hidden=ok;
    if(!ok){field.value=msg;field.focus();field.select();}
  });
