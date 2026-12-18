@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="robots" content="noindex,nofollow,noarchive"/>
 <meta name="theme-color" content="#143657"/>
-<title>Sun Homestay V4 | Đặt phòng & Tính tiền</title>
+<title>Sun Homestay | Đặt phòng & Tính tiền</title>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4b942'/%3E%3Cpath d='M8 29 32 9 56 29' fill='none' stroke='%233c2b13' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M15 27v27h34V27L32 13Z' fill='%23fffaf0' stroke='%233c2b13' stroke-width='3' stroke-linejoin='round'/%3E%3Crect x='26' y='37' width='12' height='17' rx='2' fill='%23c88719'/%3E%3Crect x='18' y='32' width='7' height='7' rx='1' fill='%2395c8e8'/%3E%3Crect x='39' y='32' width='7' height='7' rx='1' fill='%2395c8e8'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 
 <style id="sun-homestay-styles">
@@ -629,6 +629,11 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
     </div>
   </details>
 </div>
+<button id="foodOpen" aria-haspopup="dialog" aria-controls="foodDialog" type="button">
+  <span class="food-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h13v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM16 9h2a3.5 3.5 0 1 1 0 7h-2M5 4v1m4-2v2m4-1v1M3 21h16"/></svg></span>
+  <span class="food-label"><strong>Đồ ăn &amp; nước uống</strong><small id="foodPreview">Chưa chọn món</small></span>
+  <span class="food-link" id="foodLink">Chọn món ＋</span>
+</button>
 <div class="field discount-field"><label for="discount">ƯU ĐÃI THEO TỪNG NGÀY</label><input id="discount" readonly="" type="text" value="Tự động theo ngày"/></div>
 <div aria-live="polite" class="status" id="status"></div>
 
@@ -649,6 +654,10 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
 <div class="line"><span>Tiền giờ thêm / phụ trội</span><strong id="extra">—</strong></div>
 <div class="line"><span>Ưu đãi</span><strong id="saved">—</strong></div>
 <div class="line"><span>Phụ thu / giảm trừ</span><strong id="adjust">—</strong></div>
+<div id="foodSummary" hidden>
+  <div class="line"><span>Tiền phòng sau điều chỉnh</span><strong id="foodRoomAmount"></strong></div>
+  <div class="line"><button id="foodSummaryLink" type="button" aria-haspopup="dialog" aria-controls="foodDialog">Tiền đồ</button><strong id="foodAmount"></strong></div>
+</div>
 <div class="line total"><span>THÀNH TIỀN</span><strong id="total">—</strong></div></div><details class="calculation-detail" id="calculationDetail"><summary>Chi tiết từng mốc tính phí</summary><div id="chargeDetails"></div></details>
 </section><div class="resultTop payment-total-head"><div><div class="eyebrow">TỔNG THANH TOÁN DỰ KIẾN</div><div class="muted" id="duration">Nhập thời gian check-in và check-out.</div></div></div><div class="amount" id="grand">—</div><div class="stats"><div class="stat"><b id="hours">—</b><span>Giờ thực tế</span></div><div class="stat"><b id="nights">—</b><span>Ngày chênh lệch</span></div><div class="stat"><b id="perday">—</b><span>Giá ngày đêm</span></div></div></div>
 
@@ -742,6 +751,110 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
 </details>
 </section><footer class="page-footer"><span>Sun Homestay · Công cụ đặt phòng</span><a href="tel:0975758403">Hỗ trợ: 0975.758.403</a></footer>
 </div></div></main>
+<style id="food-styles">
+/* Đồ ăn và nước uống */
+#foodOpen{width:100%;display:flex;align-items:center;gap:11px;padding:12px 13px;margin:8px 0 0;min-height:63px;border:1px solid #e8d4ad;border-radius:11px;background:#fffaf1;text-align:left;color:#60431e}
+#foodOpen:hover{border-color:#c79746;background:#fff6e4}
+#foodOpen .food-symbol{color:#885912;background:#f8e7c6;flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+#foodOpen .food-label{flex:1;min-width:0}
+#foodOpen strong{display:block;font-size:13px;line-height:1.4}
+#foodOpen small{font-size:11px;color:#816439;display:block;margin-top:3px}
+#foodOpen .food-link{white-space:nowrap;font-size:12px;font-weight:650;color:#885912}
+#foodSummary[hidden],#foodDialog [hidden],#foodCopyFallback[hidden]{display:none}
+#foodSummary{border-top:1px dashed #dce5ef;margin-top:5px;padding-top:4px}
+#foodSummary .line:last-child{color:#80501a}
+#foodSummary button{background:none;padding:0;color:#80501a;border:0;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px}
+#foodDialog{box-sizing:border-box;margin:auto;background:#fff;color:#173756;padding:0;overflow:hidden;width:min(648px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);border:none;border-radius:20px;box-shadow:0 18px 80px #0a203452;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+#foodDialog[open]{display:flex;flex-direction:column}
+#foodDialog::backdrop{background:#0c233eb0;backdrop-filter:blur(3px)}
+body:has(#foodDialog[open]){overflow:hidden}
+#foodDialog .food-top{padding:18px 22px 15px;display:flex;align-items:center;justify-content:space-between;background:#163d60;color:white;gap:10px}
+#foodDialog h2{font-weight:650;letter-spacing:-.3px;font-size:21px;line-height:1.25;margin:3px 0 0;color:white}
+#foodLocation{font-size:12px;color:#ffe0a1;font-weight:600}
+#foodClose{padding:0;border:1px solid #ffffff47;border-radius:50%;background:#ffffff0d;width:38px;height:38px;color:white;display:grid;place-items:center;flex:none}
+#foodList{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:0 19px;scrollbar-width:thin}
+.food-row{display:grid;grid-template-columns:minmax(0,1fr) auto 108px;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid #e7edf4}
+.food-row:last-child{border-bottom:0}
+.food-identity{display:flex;gap:12px;align-items:center;min-width:0}
+.food-icon{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center}
+.food-icon svg{width:26px;height:26px}
+.food-name{display:block;color:#183755;line-height:1.32;font-size:14px;font-weight:650}
+.food-unit{color:#5d7387;font-size:12px;margin-top:3px;display:block}
+.food-row .food-amount{font-size:14px;text-align:right;color:#8899ab;font-weight:500;overflow-wrap:anywhere}
+.food-row.picked .food-amount{color:#175d49;font-weight:700}
+.food-qty{display:grid;grid-template-columns:38px 46px 38px;align-items:center;border:1px solid #dbe5ef;border-radius:11px;gap:0;padding:2px;background:white}
+.food-qty button{background:#eef4fa;color:#1c5384;border:0;display:grid;place-items:center;line-height:1;width:38px;height:38px;padding:0;border-radius:8px;font-size:21px;touch-action:manipulation}
+.food-qty button:disabled{opacity:.38;cursor:default}
+.food-qty button:enabled:hover{background:#dcebf9}
+.food-qty button:active{transform:scale(.95)}
+.picked .food-qty{border-color:#89b6a6}
+.picked .food-plus,.picked .food-plus:enabled:hover{background:#20614f;color:#fff}
+.food-qty input{padding:0;border:0;border-radius:6px;background:white;color:#173756;min-width:0;width:100%;font-weight:600;text-align:center;appearance:textfield;-moz-appearance:textfield;font-size:16px;height:36px}
+#foodDialog input::-webkit-outer-spin-button,#foodDialog input::-webkit-inner-spin-button{appearance:none;margin:0}
+#foodDialog input:focus{box-shadow:0 0 0 2px #2884bf}
+#foodDialog input[aria-invalid=true]{box-shadow:0 0 0 2px #cc6146}
+#foodDialog .food-foot{background:#f5f8fc;padding:14px 22px 18px;border-top:1px solid #dce5ef;box-shadow:0 -5px 15px #193b6006}
+.food-totals{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.food-totals strong{font-size:21px;line-height:1.25;letter-spacing:-.5px}
+.food-totals span{font-size:13px;color:#43617e;font-weight:600}
+#foodClear{padding:4px 2px;background:none;color:#316195;font-size:12px;border:none;text-decoration:underline;text-underline-offset:3px}
+#foodClear:disabled{opacity:.45;cursor:default}
+#foodInfo{font-size:12px;color:#506982;margin:3px 0 11px}
+#foodInfo.error{color:#a53224}
+#foodCopyFallback{width:100%;margin:0 0 8px;height:66px;resize:none;padding:8px;border:1px solid #aec6dd;border-radius:8px}
+.food-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#foodDialog .btn{font-size:13px;min-height:44px;font-weight:600}
+#foodDialog .btn:disabled{opacity:.48;cursor:default}
+#foodApply{background:#1d5849}
+#foodApply:hover{background:#154535}
+@media(max-width:540px){
+ #foodDialog{width:calc(100vw - 14px);max-height:calc(100dvh - 16px);border-radius:15px}
+ #foodDialog .food-top{padding:14px}
+ #foodDialog h2{font-size:18px}
+ #foodList{padding:0 13px}
+ .food-row{grid-template-columns:minmax(0,1fr) auto;column-gap:6px;row-gap:3px;padding:11px 0}
+ .food-identity{gap:8px}
+ .food-qty{grid-column:2;grid-row:1 / span 2;grid-template-columns:36px 38px 36px}
+ .food-qty button{width:36px}
+ .food-row .food-amount{grid-column:1;display:none;margin-left:40px;text-align:left;font-size:12px}
+ .food-row.picked .food-amount{display:block}
+ .food-icon{width:32px;height:34px}
+ .food-icon svg{width:23px;height:23px}
+ .food-name{font-size:13px}
+ .food-unit{font-size:11px}
+ #foodDialog .food-foot{padding:12px 14px max(14px,env(safe-area-inset-bottom))}
+ #foodDialog .btn{padding:8px 5px;font-size:12px}
+ #foodInfo{font-size:11px}
+}
+@media(max-width:365px){
+ .food-icon{display:none}
+ .food-row .food-amount{margin-left:0}
+ #foodOpen .food-symbol{display:none}
+}
+@media(max-height:490px){
+ #foodDialog .food-top{padding:6px 12px}
+ #foodDialog .food-foot{padding:6px 12px}
+ #foodDialog h2{font-size:15px;margin:0}
+ #foodInfo{margin:3px 0 5px}
+}
+</style>
+<dialog id="foodDialog" aria-labelledby="foodTitle">
+  <div class="food-top">
+    <div><div id="foodLocation"></div><h2 id="foodTitle">Đồ ăn &amp; nước uống</h2></div>
+    <button id="foodClose" aria-label="Đóng, bỏ thay đổi" title="Đóng, bỏ thay đổi" type="button" autofocus><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div id="foodList"></div>
+  <div class="food-foot">
+    <div class="food-totals"><span id="foodCount">Tiền đồ</span><strong id="foodTotal" aria-live="polite">0 ₫</strong><button id="foodClear" type="button">Xóa chọn</button></div>
+    <div id="foodInfo" role="status"></div>
+    <textarea id="foodCopyFallback" aria-label="Sao chép tiền đồ thủ công" readonly hidden></textarea>
+    <div class="food-actions">
+      <button id="foodCopy" type="button" class="btn secondary">Sao chép tiền đồ</button>
+      <button id="foodApply" type="button" class="btn">Áp dụng</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 
 // V2: nguồn dữ liệu giá phòng. Phụ thu SALE là chính sách riêng, không dùng giá giờ dư thông thường.
@@ -892,7 +1005,7 @@ function rateForDate(date,mode='booking'){
  };
 
 let currentPricingResult=null;
-function blank(){currentPricingResult=null;$('discount').value='Tự động theo ngày';$('status').textContent='';$('copystatus').textContent='';$('chargeDetails').textContent='Nhập thời gian hợp lệ để xem chi tiết.';['grand','duration','kind','base','extra','saved','adjust','total','hours','nights','perday'].forEach(id=>$(id).textContent='—');$('kindPill').textContent='Chờ nhập giờ';}
+function blank(){currentPricingResult=null;showFoodOverview();$('discount').value='Tự động theo ngày';$('status').textContent='';$('copystatus').textContent='';$('chargeDetails').textContent='Nhập thời gian hợp lệ để xem chi tiết.';['grand','duration','kind','base','extra','saved','adjust','total','hours','nights','perday'].forEach(id=>$(id).textContent='—');$('kindPill').textContent='Chờ nhập giờ';}
 // Hai mốc cố định của ngày lịch sau ngày nhận phòng, không phải số giờ ở.
 function saleWindow(start){
  const nextDayAt=hour=>new Date(start.getFullYear(),start.getMonth(),start.getDate()+1,hour,0,0,0);
@@ -990,6 +1103,152 @@ function calculateBookingPrice({start,end,price,site,adj=0,promoPrice=0,priorNig
  return {start,end,hours,days,kind,segments:chargeSegments,base,extra,discount,adj,total,discountLabel};
 }
 
+// Đồ dùng tính riêng, sau các ưu đãi và điều chỉnh của tiền phòng.
+const FOOD_MENU=Object.freeze([
+ {id:'water',name:'Nước suối Number 1',unit:'chai',price:10000,free:2,color:'#246991',bg:'#e3f3fd',icon:'M10 2h5v3h-5zM10 5v2l-2 3v10a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2V10l-2-3V5M8 12h9m-9 5h9'},
+ {id:'bull',name:'Bò Húc',unit:'lon',price:25000,color:'#956716',bg:'#fff2d5',icon:'M7 3h10M8 3 6 7v13l1 1h10l1-1V7l-2-4M7 7h10m-4 2-4 5h4l-2 4 4-5h-4z'},
+ {id:'coke',name:'Coca-Cola',unit:'lon',price:20000,color:'#af4038',bg:'#ffebe7',icon:'M7 3h10M8 3 6 7v13l1 1h10l1-1V7l-2-4M7 7h10M6 15c4 2 8-5 12-3M6 17c4 2 8-5 12-3'},
+ {id:'beer',name:'Bia 333',unit:'lon',price:25000,color:'#9a6018',bg:'#fff1d9',icon:'M4 8v12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8m0 2h3a2 2 0 0 1 2 2v3a3 3 0 0 1-3 3h-2M8 11v6m4-6v6M4 8a3 3 0 0 1 2-5c2-2 5-2 7 0 4-1 6 3 3 5H4Z'},
+ {id:'noodles',name:'Mì hộp Modern',unit:'hộp',price:20000,color:'#aa5526',bg:'#ffeddf',icon:'M3 8h18v3H3zM5 11l2 10h10l2-10M7 15h10M11 8l8-6m-4 6 7-4'},
+ {id:'sausage',name:'Xúc xích',unit:'gói',price:30000,whole:true,color:'#9e4030',bg:'#ffebe1',icon:'M6 14q6 0 9-8c2-4 7-1 6 3-2 7-9 12-15 11-4-1-4-5 0-6Z M6 14l-3-3-1 3 4 1M18 4l1-3 3 2-2 2m-8 9 2 3m1-6 3 3'},
+ {id:'snack',name:'Bim bim',unit:'gói',price:15000,color:'#544c9e',bg:'#efedff',icon:'M4 3h16l-1 9 1 9H4l1-9zM5 6h14M5 18h14M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z'},
+ {id:'box',name:'Ba Con Sâu',unit:'hộp',price:120000,whole:true,color:'#276b55',bg:'#e4f6ef',icon:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5v4'}
+].map(item=>Object.freeze(item)));
+
+function foodOrder(counts){
+ const items=[];
+ let total=0;
+ for(const product of FOOD_MENU){
+   const qty=counts[product.id]??0;
+   if(!Number.isSafeInteger(qty)||qty<0)return null;
+   if(!qty)continue;
+   const free=Math.min(qty,product.free||0),charged=qty-free;
+   const amount=charged*product.price;
+   if(!Number.isSafeInteger(total+amount))return null;
+   items.push({...product,qty,free,charged,amount});
+   total+=amount;
+ }
+ return {items,total};
+}
+let chosenFood=foodOrder({});
+const foodMoney=value=>Math.round(value).toLocaleString('vi-VN')+'đ';
+function foodDetail(item){
+ if(!item.free)return item.qty+' '+item.unit+' × '+foodMoney(item.price);
+ const free=item.free+' chai miễn phí';
+ return item.charged?free+' + '+item.charged+' chai × '+foodMoney(item.price):free;
+}
+function foodLines(order){
+ return order.items.map(item=>'• '+item.name+' · '+foodDetail(item)+' = '+foodMoney(item.amount));
+}
+function foodBreakdown(result){
+ if(!result.food?.items.length)return [];
+ return ['Tiền phòng sau điều chỉnh · '+foodMoney(result.roomTotal),...foodLines(result.food),'Tiền đồ · '+foodMoney(result.food.total)];
+}
+function combineBill(room,food){
+ if(!room||!food.items.length)return room;
+ return {...room,roomTotal:room.total,food,total:room.total+food.total};
+}
+function showFoodOverview(){
+ const n=chosenFood.items.length;
+ $('foodLink').textContent=n?'Chỉnh sửa ›':'Chọn món ＋';
+ $('foodPreview').textContent=n?n+' món · '+money(chosenFood.total):'Chưa chọn món';
+ $('foodSummary').hidden=!(n&&currentPricingResult);
+ $('foodRoomAmount').textContent=currentPricingResult?money(currentPricingResult.roomTotal??currentPricingResult.total):'—';
+ $('foodAmount').textContent=money(chosenFood.total);
+ $('foodSummaryLink').textContent='Tiền đồ ('+n+' món)';
+}
+function resetFood(){
+ chosenFood=foodOrder({});
+ showFoodOverview();
+}
+function initializeFood(){
+ const dialog=$('foodDialog'),list=$('foodList');
+ list.innerHTML=FOOD_MENU.map(p=>{
+   const info=p.free?'Miễn phí 2 chai đầu · Từ chai thứ 3, 10.000đ/chai':foodMoney(p.price)+'/'+p.unit+(p.whole?' · Không bán lẻ':'');
+   return '<div class="food-row" id="row-'+p.id+'">'+
+    '<div class="food-identity"><span class="food-icon" style="background:'+p.bg+';color:'+p.color+'" aria-hidden="true">'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+p.icon+'"/></svg></span>'+
+    '<div><label class="food-name" for="qty-'+p.id+'">'+p.name+'</label><span class="food-unit" id="unit-'+p.id+'">'+info+'</span></div></div>'+
+    '<div class="food-qty"><button type="button" id="minus-'+p.id+'" aria-label="Giảm '+p.name+'">−</button>'+
+    '<input aria-label="Số lượng '+p.name+'" aria-describedby="unit-'+p.id+'" type="number" inputmode="numeric" autocomplete="off" min="0" step="1" value="0" id="qty-'+p.id+'">'+
+    '<button type="button" class="food-plus" id="plus-'+p.id+'" aria-label="Tăng '+p.name+'">+</button></div>'+
+    '<span class="food-amount" id="amount-'+p.id+'">—</span></div>';
+ }).join('');
+ function readQty(p){
+   const input=$('qty-'+p.id);
+   return input.validity?.badInput?NaN:Number(input.value);
+ }
+ function refresh(){
+   const counts={};
+   for(const p of FOOD_MENU){
+     const q=readQty(p);
+     counts[p.id]=q;
+     const item=foodOrder({[p.id]:q});
+     const input=$('qty-'+p.id);
+     input.setAttribute('aria-invalid',String(!item));
+     $('row-'+p.id).classList.toggle('picked',Boolean(item && q>0));
+     $('minus-'+p.id).disabled=item!==null&&q===0;
+     $('amount-'+p.id).textContent=!item?'Kiểm tra':q===0?'—':item.total?money(item.total):'Miễn phí';
+   }
+   const order=foodOrder(counts);
+   const n=order?.items.length||0;
+   $('foodApply').disabled=!order;
+   $('foodCopy').disabled=!n;
+   $('foodClear').disabled=!!order&&!n;
+   $('foodCount').textContent=n?'Tiền đồ · '+n+' món':'Tiền đồ';
+   $('foodTotal').textContent=order?money(order.total):'—';
+   $('foodInfo').classList.toggle('error',!order);
+   $('foodCopyFallback').hidden=true;
+   $('foodInfo').textContent=!order?'Nhập số lượng nguyên từ 0 trở lên.':'Bấm Áp dụng để cộng tiền đồ vào hóa đơn phòng.';
+   return order;
+ }
+ function loadOrder(order){
+   for(const p of FOOD_MENU)$('qty-'+p.id).value=String(order.items.find(i=>i.id===p.id)?.qty||0);
+   refresh();
+ }
+ for(const p of FOOD_MENU){
+   const input=$('qty-'+p.id);
+   input.addEventListener('input',refresh);
+   input.addEventListener('focus',()=>input.select());
+   input.addEventListener('blur',()=>{if(input.value===''&&!input.validity?.badInput)input.value='0';});
+   for(const step of [-1,1]){
+     $((step<0?'minus-':'plus-')+p.id).addEventListener('click',()=>{
+       const old=readQty(p);
+       input.value=String(Math.max(0,(Number.isSafeInteger(old)&&old>=0?old:0)+step));
+       refresh();
+     });
+   }
+ }
+ function open(){
+   $('foodLocation').textContent=siteNames[$('site').value]+' · P'+$('room').value;
+   loadOrder(chosenFood);
+   dialog.showModal();
+   list.scrollTop=0;
+ }
+ $('foodOpen').addEventListener('click',open);
+ $('foodSummaryLink').addEventListener('click',open);
+ $('foodClose').addEventListener('click',()=>dialog.close());
+ $('foodClear').addEventListener('click',()=>loadOrder(foodOrder({})));
+ $('foodApply').addEventListener('click',()=>{
+   const order=refresh();
+   if(!order)return;
+   chosenFood=order;
+   calculate();
+   dialog.close();
+ });
+ $('foodCopy').addEventListener('click',async()=>{
+   const order=refresh();
+   if(!order?.items.length)return;
+   const msg=['SUN HOMESTAY · ĐỒ ĂN & NƯỚC UỐNG',$('foodLocation').textContent,'',...foodLines(order),'','Tổng tiền đồ · '+foodMoney(order.total),'Cảm ơn anh/chị!'].join('\n');
+   const field=$('foodCopyFallback');
+   field.hidden=false;
+   const ok=await copyTextWithStatus(msg,'Đã sao chép riêng tiền đồ. Bấm Áp dụng nếu muốn cộng vào hóa đơn.',{field,status:$('foodInfo'),failureMessage:'Chọn Sao chép trong ô bên dưới để gửi khách.'});
+   field.hidden=ok;
+   if(!ok){field.value=msg;field.focus();field.select();}
+ });
+}
+initializeFood();
+
 function calculate(){
  currentPricingResult=null;
  updateType();
@@ -1001,13 +1260,14 @@ function calculate(){
  const selectedPromo=isCS4December(site,start)?'0':document.querySelector('input[name="promoNight"]:checked')?.value||'0';
  const promoPrice=selectedPromo==='custom'?readMoneyInput('promoCustomPrice',0):Number(selectedPromo);
  if(promoPrice===null){blank();$('status').textContent='Giá SALE phải là số tiền hợp lệ, không âm.';return;}
- const result=calculateBookingPrice({start,end,price,site,adj,promoPrice,priorNightOccupied:$('priorNightOccupied').checked});
+ const result=combineBill(calculateBookingPrice({start,end,price,site,adj,promoPrice,priorNightOccupied:$('priorNightOccupied').checked}),chosenFood);
  if(!result){blank();$('duration').textContent='Giờ check-out phải sau check-in.';$('status').textContent='Vui lòng kiểm tra lại thời gian và phòng.';return;}
  const {hours,days,kind,base,extra,discount,total}=result;
  $('discount').value=result.discountLabel;
  $('kindPill').textContent=kind;$('grand').textContent=money(total);$('duration').textContent=`${start.toLocaleString('vi-VN',{dateStyle:'medium',timeStyle:'short'})} → ${end.toLocaleString('vi-VN',{dateStyle:'medium',timeStyle:'short'})}`;
  $('kind').textContent=kind;$('base').textContent=money(base);$('extra').textContent=money(extra);$('saved').textContent='− '+money(discount);$('adjust').textContent=(adj>0?'+ ':adj<0?'− ':'')+money(Math.abs(adj));$('total').textContent=money(total);$('hours').textContent=hours.toLocaleString('vi-VN',{maximumFractionDigits:2});$('nights').textContent=days;$('perday').textContent=money(periodRates(site,start,price).day);
  currentPricingResult=result;
+ showFoodOverview();
  renderChargeDetails(currentPricingResult);
  let message='Đã cập nhật phép tính.';
  if(result.segments.some(seg=>seg.flat)){
@@ -1054,8 +1314,8 @@ function requirePricing(){
  return false;
 }
 
-$('site').addEventListener('change',refreshRooms);$('room').addEventListener('change',calculate);['checkin','checkout','manual'].forEach(id=>$(id).addEventListener('input',calculate));$('priorNightOccupied').addEventListener('change',calculate);document.querySelectorAll('input[name="promoNight"]').forEach(el=>el.addEventListener('change',calculate));$('promoCustomPrice').addEventListener('change',()=>{const custom=document.querySelector('input[name="promoNight"][value="custom"]');custom.checked=true;calculate();});
-$('reset').addEventListener('click',()=>{$('checkin').value='';$('checkout').value='';$('priorNightOccupied').checked=false;$('discount').value='Tự động theo ngày';$('manual').value='0';document.querySelector('input[name="promoNight"][value="0"]').checked=true;$('promoCustomPrice').value='300000';blank();syncPaymentOverview();renderRates();$('status').textContent='Đã làm mới thông tin thời gian.';});
+$('site').addEventListener('change',()=>{resetFood();refreshRooms();});$('room').addEventListener('change',()=>{resetFood();calculate();});['checkin','checkout','manual'].forEach(id=>$(id).addEventListener('input',calculate));$('priorNightOccupied').addEventListener('change',calculate);document.querySelectorAll('input[name="promoNight"]').forEach(el=>el.addEventListener('change',calculate));$('promoCustomPrice').addEventListener('change',()=>{const custom=document.querySelector('input[name="promoNight"][value="custom"]');custom.checked=true;calculate();});
+$('reset').addEventListener('click',()=>{resetFood();$('checkin').value='';$('checkout').value='';$('priorNightOccupied').checked=false;$('discount').value='Tự động theo ngày';$('manual').value='0';document.querySelector('input[name="promoNight"][value="0"]').checked=true;$('promoCustomPrice').value='300000';blank();syncPaymentOverview();renderRates();$('status').textContent='Đã làm mới thời gian và xóa các món đã chọn.';});
 
 // Mỗi phiếu lấy mã QR và thông tin người nhận cùng lúc, trước khi tải ảnh.
 const mbPayment=Object.freeze({
@@ -1092,6 +1352,7 @@ async function downloadReceipt(){
   type:($('type').value||'—').replace(/^PHÒNG\s*/i,''),
   kind:currentPricingResult.kind,
   start:new Date(currentPricingResult.start),end:new Date(currentPricingResult.end),
+  food:currentPricingResult.food,roomTotal:money(currentPricingResult.roomTotal??currentPricingResult.total),
   total:money(currentPricingResult.total)
  };
  button.disabled=true;
@@ -1101,7 +1362,8 @@ async function downloadReceipt(){
   const qr=await loadPaymentQr(payment);
   if(document.fonts?.ready)await document.fonts.ready;
   // Landscape receipt: balanced guest details and a large, separate bank QR.
-  const canvas=document.createElement('canvas');canvas.width=3200;canvas.height=2080;
+  const foodHeight=snapshot.food?232+snapshot.food.items.length*48:0;
+  const canvas=document.createElement('canvas');canvas.width=3200;canvas.height=2080+foodHeight*2;
   const ctx=canvas.getContext('2d');
   if(!ctx)throw new Error('Trình duyệt không hỗ trợ xuất ảnh.');
   ctx.scale(2,2);
@@ -1151,7 +1413,7 @@ async function downloadReceipt(){
    lines.forEach((line,i)=>ctx.fillText(line,left,y+(height-totalHeight)/2+lineHeight*(i+.5)));
    ctx.restore();
   }
-  ctx.fillStyle='#f3f6f5';ctx.fillRect(0,0,1600,1040);
+  ctx.fillStyle='#f3f6f5';ctx.fillRect(0,0,1600,1040+foodHeight);
   ctx.fillStyle=green;ctx.fillRect(0,0,1600,166);
   ctx.fillStyle='#d9b56d';ctx.fillRect(0,166,1600,4);
   ctx.save();ctx.strokeStyle='#e8cf9d';ctx.lineWidth=3;
@@ -1164,7 +1426,7 @@ async function downloadReceipt(){
   ctx.restore();
   text('SUN HOMESTAY',138,81,40,600,'#ffffff');
   text('Thoải mái như ở nhà',138,126,24,400,'#e6efea');
-  text('XÁC NHẬN ĐẶT PHÒNG',1544,96,33,500,'#ffffff','right');
+  text(foodHeight?'PHIẾU THANH TOÁN':'XÁC NHẬN ĐẶT PHÒNG',1544,96,33,500,'#ffffff','right');
 
   // One consistent line-icon style; labels stay separate from customer values.
   const icon=(kind,x,y)=>{
@@ -1222,8 +1484,8 @@ async function downloadReceipt(){
   text(date(snapshot.end),550,678,22,400,muted);
 
   round(56,714,900,92,20,green);
-  value('Tổng thanh toán',88,731,330,58,28,25,500,1,'left','#ffffff');
-  value(snapshot.total.replace(/\s*₫$/,' đồng'),440,724,484,72,44,29,600,1,'right','#ffffff');
+  value(foodHeight?'Tiền phòng':'Tổng thanh toán',88,731,330,58,28,25,500,1,'left','#ffffff');
+  value(snapshot.roomTotal.replace(/\s*₫$/,' đồng'),440,724,484,72,44,29,600,1,'right','#ffffff');
 
   // The QR has a larger dedicated column, with an untouched white quiet zone.
   round(980,200,564,606,24,'#ffffff',line);
@@ -1238,6 +1500,31 @@ async function downloadReceipt(){
   text(payment.number,1262,758,34,600,ink,'center');
   text('Nội dung: Họ tên + SĐT',1262,789,20,400,muted,'center');
 
+  if(foodHeight){
+    const y=828,order=snapshot.food;
+    round(56,y,1488,foodHeight-22,22,'#ffffff',line);
+    text('ĐỒ ĂN & NƯỚC UỐNG',88,y+44,24,600,ink);
+    text('Tiền đồ  ·  '+money(order.total),1512,y+44,25,600,green,'right');
+    rule(88,y+64,1512);
+    text('Tên món',88,y+98,20,500,muted);
+    text('Số lượng',535,y+98,20,500,muted);
+    text('Đơn giá',790,y+98,20,500,muted);
+    text('Thành tiền',1512,y+98,20,500,muted,'right');
+    order.items.forEach((item,i)=>{
+      const top=y+111+i*48;
+      if(i%2===0)round(76,top,1448,48,8,'#f3f7f5');
+      value(item.name,88,top,427,48,23,17,500);
+      value(item.qty+' '+item.unit,535,top,242,48,22,16,500);
+      const price=item.free?(item.charged?item.free+' miễn phí + '+item.charged+' × '+money(item.price):'Miễn phí'):money(item.price)+'/'+item.unit;
+      value(price,790,top,456,48,21,16,400,1,'left',muted);
+      value(money(item.amount),1244,top,268,48,23,16,600,1,'right');
+    });
+    const top=y+126+order.items.length*48;
+    round(56,top,1488,84,18,green);
+    value('Tổng thanh toán',88,top+10,525,64,29,22,500,1,'left','#ffffff');
+    value(snapshot.total.replace(/\s*₫$/,' đồng'),620,top+4,892,76,44,26,600,1,'right','#ffffff');
+    ctx.translate(0,foodHeight);
+  }
   round(56,828,624,128,20,'#e8f0ec');
   text('THỦ TỤC CHECK-IN',80,862,21,600);
   value('Vui lòng gửi họ tên, số điện thoại và ảnh căn cước công dân 2 mặt.',80,876,576,64,21,19,400,2);
@@ -1279,7 +1566,10 @@ $('copyCloseForm').addEventListener('click',async()=>{
   `💦 Form Chốt Sunhomestay - ${branchAddresses[site]||'Tên Cơ Sở'}`,
   `👬  Tên Khách : ${$('customerName').value.trim()||'—'}`,
   `☎ SĐT : ${$('customerPhone').value.trim()||'—'}`,
-  `💍 Khách Cọc : ${depositText}`,
+  ...(currentPricingResult.food
+    ?['💍 Khách cọc · '+foodMoney(deposit),...foodBreakdown(currentPricingResult),'Tổng cộng · '+foodMoney(total),
+      deposit<=total?'Còn lại · '+foodMoney(total-deposit):'Cọc vượt tổng tiền · '+foodMoney(deposit-total)]
+    :[`💍 Khách Cọc : ${depositText}`]),
   `/-li Ngày Checkin : ${fmtDateTime($('checkin').value)}`,
   `/-li Ngày Checkout : ${fmtDateTime($('checkout').value)}`,
   `/-li Mã Phòng : ${$('room').value?('P'+$('room').value):'—'}`,
@@ -1299,7 +1589,7 @@ $('copy').addEventListener('click',async()=>{
 Hạng phòng: ${$('type').value||'—'}
 Check-in: ${formatDateTime($('checkin').value)}
 Check-out: ${formatDateTime($('checkout').value)}
-Tiền: ${money}`;
+${currentPricingResult.food?foodBreakdown(currentPricingResult).join('\n')+'\nTổng thanh toán · '+money:'Tiền: '+money}`;
  await copyTextWithStatus(txt,'Đã sao chép thông tin đặt phòng.');
 })
 function buildPricingNote(result){
@@ -1362,6 +1652,7 @@ function buildPricingNote(result){
  if(roundingDifference>0)lines.push('Chênh lệch làm tròn ưu đãi: +'+fmtMoney(roundingDifference));
  lines.push('Phụ thu / giảm trừ: '+(adj<0?'-':'+')+fmtMoney(Math.abs(adj)));
  if(base+extra-discount+adj<0)lines.push('Tổng sau giảm trừ âm: số tiền thanh toán được giới hạn ở 0đ.');
+ if(result.food)lines.push('',...foodBreakdown(result),'');
  lines.push('Thành tiền: '+fmtMoney(total));
  return lines.join('\n');
 }
