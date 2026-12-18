@@ -1694,7 +1694,7 @@ async function downloadReceipt(){
   text('Số lượng khách',100,516,20,400,muted);
   value(snapshot.guests+' người',278,490,198,43,25,21,500,1,'right');
   text('Loại lưu trú',536,516,20,400,muted);
-  value(snapshot.kind,702,484,210,55,25,19,500,2,'right');
+  value(snapshot.kind==='SALE đến 10:00'?'SALE':snapshot.kind,702,484,210,55,25,19,500,2,'right');
 
   // Matching date cards make the stay period easy to compare at a glance.
   round(56,564,438,132,20,'#ffffff',line);
