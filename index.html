@@ -87,7 +87,12 @@ h2,h3,h4,p{margin-top:0}
 #saleControls[hidden],#cs4Offer[hidden],#cs4Offer:not([hidden]) + .promo-policy-note .promo-policy-intro{display:none}
 #cs4Offer{border:1px solid #e5cd9e;background:#fffaee;color:#73501b;border-radius:10px;padding:12px 14px;line-height:1.55;font-size:12px;margin:0 0 12px}
 #cs4Offer strong{display:block;font-size:14px;margin-bottom:3px}
-.promo-policy-month.cs4-policy{grid-column:1/-1;border-color:#e5cd9e;background:#fffaee;color:#73501b}
+.promo-policy-month.current-policy{grid-column:1/-1;border-color:#bfdccf;background:#f4fbf7;color:#1b5243;padding:10px 12px}
+.promo-policy-month.current-policy h4{font-size:12px;margin-bottom:5px}
+.promo-policy-month.current-policy .promo-policy-line{font-size:12px;padding:3px 0;border-top:1px solid #dcece5}
+.promo-policy-month.current-policy p{margin:6px 0 0;color:#46685b}
+.promo-policy-details .policy-history{margin-top:8px}
+.promo-policy-details .policy-history>summary{cursor:pointer;font-weight:600}
 .cs4-policy p{margin:0}
 .promo-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .field .promo-choice{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 6px;border:1px solid #d9e3ef;border-radius:8px;font-size:11px;cursor:pointer;font-weight:500;background:#fff}
@@ -603,7 +608,7 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
 <div class="sale-controls" id="saleControls"><div class="field"><label class="promo-label"><svg class="booking-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9H7a3 3 0 1 1 3-3c0 2 2 3 2 3Zm0 0h5a3 3 0 1 0-3-3c0 2-2 3-2 3Z"/></svg><span>Gói SALE</span></label><div class="promo-options promo-options-custom"><label class="promo-choice"><input checked="" name="promoNight" type="radio" value="0"/> <span>Giá thường</span></label><label class="promo-choice promo-custom-choice"><input name="promoNight" type="radio" value="custom"/> <span>Giá SALE</span></label></div></div><div class="field promo-price-field"><label for="promoCustomPrice">Mức giá ưu đãi</label><select aria-label="Giá trị ưu đãi" class="promo-custom-price" id="promoCustomPrice"><option value="300000">300.000đ</option><option value="350000">350.000đ</option><option value="400000">400.000đ</option><option value="450000">450.000đ</option></select></div></div>
 <div id="cs4Offer" role="status" hidden>
   <strong>CS4 · Đồng giá 400.000đ</strong>
-  Từ 01–31/12/2026, mọi hạng phòng đều có giá 400.000đ cho mỗi gói qua đêm hoặc ngày đêm. Giá theo giờ và giờ lẻ giữ nguyên. Từ 01/01/2027 áp dụng giá theo hạng phòng và ưu đãi chung.
+  Từ 01/12 đến hết 31/12/2026, mọi hạng phòng đều có giá 400.000đ mỗi gói qua đêm hoặc ngày đêm. Từ 01/01/2027, CS4 áp dụng ưu đãi theo thứ trên giá từng hạng phòng.
 </div>
 <div class="promo-policy-note" aria-label="Tóm tắt hướng dẫn và chính sách ưu đãi">
   <details class="promo-policy-intro"><summary>Cách áp dụng gói SALE</summary>
@@ -612,21 +617,33 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
     <p><b>Chỉ ở 1 đêm</b> thì sau 10h đến đúng 12h phụ thu 50.000đ/giờ theo số phút thực tế. Nếu trả sau 12h cùng ngày, tính giá thường cho toàn bộ thời gian từ lúc nhận phòng.</p>
   </details>
   <details class="promo-policy-details">
-    <summary>Chính sách ưu đãi theo tháng <span>CS1 – CS4</span></summary>
+    <summary>Ưu đãi theo ngày trong tuần <span>CS1 – CS4</span></summary>
     <div class="promo-policy-grid">
-      <section class="promo-policy-month cs4-policy">
+      <section class="promo-policy-month current-policy">
         <h4>CS4 · 209 Đội Cấn · 01–31/12/2026</h4>
-        <p>Qua đêm và ngày đêm đồng giá <b>400.000đ</b> cho mọi hạng phòng. Không áp dụng thêm ưu đãi theo thứ hay gói SALE.</p>
+        <p>Mọi hạng phòng đồng giá <b>400.000đ</b> mỗi gói qua đêm hoặc ngày đêm. Không áp dụng thêm ưu đãi theo thứ hay gói SALE. Giá theo giờ và giờ lẻ giữ nguyên.</p>
       </section>
+      <section class="promo-policy-month current-policy">
+        <h4>CS1–CS3 từ 23/12/2026 · CS4 từ 01/01/2027</h4>
+        <div class="promo-policy-line"><b>Thứ 2–5 và Chủ nhật</b><strong>Giảm 15%</strong></div>
+        <div class="promo-policy-line"><b>Thứ 6</b><strong>Giảm 5%</strong></div>
+        <div class="promo-policy-line"><b>Thứ 7</b><strong>Đúng giá</strong></div>
+        <p>Áp dụng đến khi có thông báo mới. Tính theo ngày bắt đầu từng gói qua đêm hoặc ngày đêm, kể cả khi gia hạn. Không giảm thêm cho gói SALE, giá theo giờ, giờ lẻ hay tiền đồ.</p>
+      </section>
+    </div>
+    <details class="policy-history">
+      <summary>Chính sách trước 23/12/2026</summary>
+      <div class="promo-policy-grid">
       <section class="promo-policy-month">
-        <h4>Tháng 01/2027 <small>01/01 – 31/01/2027</small></h4>
-        <div class="promo-policy-line"><b>T2–T5</b><strong class="promo-discount">−10%</strong></div>
-        <div class="promo-policy-line"><b>T6, T7 &amp; CN</b><strong>Đúng giá</strong></div>
+        <h4>CS1–CS3 · 01–22/12/2026</h4>
+        <div class="promo-policy-line"><b>T2–T5 và CN</b><strong>Giảm 15%</strong></div>
+        <div class="promo-policy-line"><b>T6</b><strong>Giảm 5%</strong></div>
+        <div class="promo-policy-line"><b>T7</b><strong>Đúng giá</strong></div>
       </section>
-      <section class="promo-policy-month"><h4>Mức mặc định <small>CS1–CS3 trong tháng 12/2026<br>Cả 4 cơ sở từ 01/02/2027</small></h4><div class="promo-policy-line"><b>CN &amp; T2–T5</b><strong class="promo-discount">−15%</strong></div><div class="promo-policy-line"><b>T6</b><strong class="promo-discount">−5%</strong></div><div class="promo-policy-line"><b>T7</b><strong>Không giảm</strong></div></section>
       <section class="promo-policy-month"><h4>Tháng 11/2026 <small>01/11 – 30/11/2026</small></h4><div class="promo-policy-line"><b>T2–T5 &amp; CN</b><strong class="promo-discount">−20%</strong></div><div class="promo-policy-line"><b>T6–T7</b><strong class="promo-discount">−10%</strong></div></section>
       <section class="promo-policy-month"><h4>Tháng 10/2026 <small>05/10 – 31/10/2026</small></h4><div class="promo-policy-line"><b>T2–T5</b><strong class="promo-discount">−15%</strong></div><div class="promo-policy-line"><b>T6–T7</b><strong>Đúng giá* </strong></div><div class="promo-policy-line"><b>CN</b><strong class="promo-discount">−10%</strong></div><p class="promo-footnote">* Giảm tối đa không quá 5%</p></section>
-    </div>
+      </div>
+    </details>
   </details>
 </div>
 <button id="foodOpen" aria-haspopup="dialog" aria-controls="foodDialog" type="button">
@@ -740,12 +757,16 @@ function guestGuideURL(code){return SUN_GUIDE_ORIGIN+'/'+code+'/';}
       <p><b>Khách chỉ ở 1 đêm</b> trả trước hoặc đúng 10h tính giá SALE. Trả sau 10h đến đúng 12h phụ thu 50.000đ/giờ, tối đa 100.000đ. Sau 12h cùng ngày, bỏ cả gói và phụ thu SALE, tính giá thường từ lúc nhận phòng.</p>
     </article>
 <article class="rule-card">
-      <h4>5. Chính sách ưu đãi theo cơ sở và thời gian</h4>
-      <p><b>Riêng CS4 · 209 Đội Cấn từ 01/12 đến hết 31/12/2026</b>, mỗi gói qua đêm hoặc ngày đêm có giá <b>400.000đ</b> cho mọi hạng phòng. Không giảm thêm theo thứ, không áp dụng gói SALE. Giá theo giờ và tiền giờ lẻ giữ nguyên.</p>
-      <p><b>Từ 01/01 đến hết 31/01/2027</b>, cả 4 cơ sở áp dụng giá theo hạng phòng, giảm <b>10%</b> từ thứ Hai đến thứ Năm. Thứ Sáu, thứ Bảy và Chủ nhật tính đúng giá niêm yết.</p>
-      <p><b>CS1–CS3 trong tháng 12/2026 và cả 4 cơ sở từ 01/02/2027</b>, giảm 15% từ thứ Hai đến thứ Năm và Chủ nhật, giảm 5% vào thứ Sáu. Thứ Bảy tính đúng giá.</p>
-      <p><b>Trong tháng 11/2026</b>, giảm 20% từ thứ Hai đến thứ Năm và Chủ nhật, giảm 10% vào thứ Sáu và thứ Bảy.</p>
-      <p>Khi đặt phòng hoặc gia hạn, mỗi gói tính theo ngày bắt đầu của gói đó. Ví dụ, tại CS4, đêm 31/12 trả sáng 01/01 vẫn là 400.000đ. Gói tiếp theo bắt đầu trong tháng 1 tính theo chính sách tháng 1. Giá theo giờ, giờ lẻ và gói SALE không được giảm thêm.</p>
+      <h4>5. Ưu đãi theo ngày trong tuần</h4>
+      <p><b>CS4 từ 01/12 đến hết 31/12/2026</b> đồng giá <b>400.000đ</b> mỗi gói qua đêm hoặc ngày đêm cho mọi hạng phòng. Không cộng thêm ưu đãi theo thứ hay gói SALE.</p>
+      <p>Ưu đãi theo thứ áp dụng cho <b>CS1–CS3 từ 23/12/2026</b> và <b>CS4 từ 01/01/2027</b> đến khi có thông báo mới.</p>
+      <ul>
+        <li>Thứ Hai đến thứ Năm và Chủ nhật giảm <b>15%</b>.</li>
+        <li>Thứ Sáu giảm <b>5%</b>.</li>
+        <li>Thứ Bảy tính đúng giá niêm yết.</li>
+      </ul>
+      <p>Khi đặt phòng hoặc gia hạn, mỗi gói tính theo ngày bắt đầu của gói đó. Giá theo giờ, giờ lẻ, gói SALE và tiền đồ không được giảm thêm.</p>
+      <p>Ví dụ tại CS4, khách nhận phòng lúc 21h ngày 31/12 và trả lúc 10h ngày 01/01 vẫn trả 400.000đ. Nếu gói tiếp theo bắt đầu vào thứ Sáu 01/01/2027, khách được giảm 5% trên giá của hạng phòng.</p>
     </article>
   </div>
 </details>
@@ -942,7 +963,7 @@ function updateType(){$('type').value=roomMap[$('site').value][$('room').value]|
 let renderedRatesKey='';
 function renderRates(){
  const date=new Date($('checkin').value);
- const flat=isCS4December($('site').value,date);
+ const flat=isCS4FlatPeriod($('site').value,date);
  const key=$('site').value+'|'+$('type').value+'|'+flat;
  if(key===renderedRatesKey)return;
  renderedRatesKey=key;
@@ -952,7 +973,7 @@ function renderRates(){
  if(flat)document.querySelector('input[name="promoNight"][value="0"]').checked=true;
  $('rateSiteName').textContent=siteNames[site];
  const value=n=>Math.round(n).toLocaleString('vi-VN');
- $('rates').innerHTML='<table aria-label="Bảng giá phòng, đơn vị đồng"><thead><tr><th>Hạng phòng</th><th>2 giờ</th><th>3 giờ</th><th>Qua đêm ('+PRICING_POLICY.nightStartHour+'h–'+PRICING_POLICY.nightEndHour+'h)</th><th>Ngày đêm'+(site==='dc'||site==='cs4'?' (14h–12h)':'')+'</th></tr></thead><tbody>'+available.map(name=>{const v=rates[site][name],period=periodRates(site,date,v);return '<tr'+(name===$('type').value?' class="selected"':'')+'><td>'+name.replace('PHÒNG ','')+'</td><td>'+value(v.h2)+'</td><td>'+value(v.h3)+'</td><td>'+value(period.night)+'</td><td>'+value(period.day)+'</td></tr>';}).join('')+'</tbody></table><p class="rate-footnote">'+(flat?'Đồng giá tháng 12/2026 · Không giảm thêm.':'Đơn vị: VNĐ · Giá gốc trước ưu đãi.')+'<br>Giờ dư đặt trước: '+value(rates[site][available[0]].over)+'đ/giờ · Gia hạn sát giờ: 80.000đ/giờ.</p>';
+ $('rates').innerHTML='<table aria-label="Bảng giá phòng, đơn vị đồng"><thead><tr><th>Hạng phòng</th><th>2 giờ</th><th>3 giờ</th><th>Qua đêm ('+PRICING_POLICY.nightStartHour+'h–'+PRICING_POLICY.nightEndHour+'h)</th><th>Ngày đêm'+(site==='dc'||site==='cs4'?' (14h–12h)':'')+'</th></tr></thead><tbody>'+available.map(name=>{const v=rates[site][name],period=periodRates(site,date,v);return '<tr'+(name===$('type').value?' class="selected"':'')+'><td>'+name.replace('PHÒNG ','')+'</td><td>'+value(v.h2)+'</td><td>'+value(v.h3)+'</td><td>'+value(period.night)+'</td><td>'+value(period.day)+'</td></tr>';}).join('')+'</tbody></table><p class="rate-footnote">'+(flat?'Đồng giá 01–31/12/2026 · Không giảm thêm.':'Đơn vị: VNĐ · Giá gốc trước ưu đãi.')+'<br>Giờ dư đặt trước: '+value(rates[site][available[0]].over)+'đ/giờ · Gia hạn sát giờ: 80.000đ/giờ.</p>';
 }
 // Reuse the same clipboard fallback for quick actions and the video dialog.
 async function copyTextWithStatus(text,successMessage,options={}){
@@ -978,23 +999,22 @@ async function copyTextWithStatus(text,successMessage,options={}){
  return copied;
 }
 const STANDARD_DISCOUNT_START=new Date(2026,11,1).getTime();
+const ALL_BRANCHES_WEEKLY_START=new Date(2027,0,1).getTime();
+// Chủ nhật, thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu, thứ Bảy.
+const WEEKLY_DISCOUNT_PCT=Object.freeze([15,15,15,15,15,5,0]);
 const CS4_DECEMBER_PRICE=400000;
-function isCS4December(site,date){
- return site==='cs4' && date.getFullYear()===2026 && date.getMonth()===11;
+function isCS4FlatPeriod(site,date){
+ return site==='cs4' && date.getTime()>=STANDARD_DISCOUNT_START && date.getTime()<ALL_BRANCHES_WEEKLY_START;
 }
 // Xét từng gói theo ngày bắt đầu, kể cả khi kỳ ở trải qua hai tháng.
 function periodRates(site,date,rate,mode='booking'){
- if(isCS4December(site,date))return {night:CS4_DECEMBER_PRICE,day:CS4_DECEMBER_PRICE,pct:0,flat:true};
+ if(isCS4FlatPeriod(site,date))return {night:CS4_DECEMBER_PRICE,day:CS4_DECEMBER_PRICE,pct:0,flat:true};
  return {night:rate.night,day:rate.day,pct:rateForDate(date,mode),flat:false};
-}
-function isJanuary2027(date){
- return date.getFullYear()===2027 && date.getMonth()===0;
 }
 function rateForDate(date,mode='booking'){
  const weekday=date.getDay(),month=date.getMonth();
- // Áp dụng theo ngày bắt đầu của từng khoảng tính phí cho cả đặt phòng và gia hạn.
- if(isJanuary2027(date))return weekday>=1 && weekday<=4 ? 10 : 0;
- if(date.getTime()>=STANDARD_DISCOUNT_START)return weekday===6?0:weekday===5?5:15;
+ // CS1–CS3 áp dụng lịch này từ 01/12/2026. CS4 đồng giá đến hết 31/12/2026, từ 01/01/2027 áp dụng lịch chung.
+ if(date.getTime()>=STANDARD_DISCOUNT_START)return WEEKLY_DISCOUNT_PCT[weekday];
  if(date.getFullYear()===2026&&month===10)return weekday===5||weekday===6?10:20;
  if(month===10)return weekday>=1&&weekday<=4?15:weekday===0?10:0;
  if(month===11&&mode==='booking')return weekday>=1&&weekday<=4?10:0;
@@ -1043,7 +1063,7 @@ function calculateBookingPrice({start,end,price,site,adj=0,promoPrice=0,priorNig
  const chargeSegments=[];
  const recordCharge=(from,to,fee,pct,discount,label)=>chargeSegments.push({start:new Date(from),end:new Date(to),fee,pct,discount,label});
  let kind,base=0,extra=0,discount=0,discountLabel='Không áp dụng';
- const sale=promoPrice>0&&!isCS4December(site,start)?saleWindow(start):null;
+ const sale=promoPrice>0&&!isCS4FlatPeriod(site,start)?saleWindow(start):null;
  const fullCalendarMonths=calendarMonthCount(start,end);
  // Số đêm theo ngày nhận và trả phòng. Chỉ xét SALE khi người dùng đã chọn giá.
  const firstNightSale=Boolean(sale && days>=2);
@@ -1481,7 +1501,7 @@ function calculate(){
  const start=new Date(ci),end=new Date(co),adj=readMoneyInput('manual');
  if(adj===null){blank();$('status').textContent='Phụ thu / giảm trừ phải là một số tiền hợp lệ.';return;}
  const site=$('site').value,price=rates[site]?.[$('type').value];
- const selectedPromo=isCS4December(site,start)?'0':document.querySelector('input[name="promoNight"]:checked')?.value||'0';
+ const selectedPromo=isCS4FlatPeriod(site,start)?'0':document.querySelector('input[name="promoNight"]:checked')?.value||'0';
  const promoPrice=selectedPromo==='custom'?readMoneyInput('promoCustomPrice',0):Number(selectedPromo);
  if(promoPrice===null){blank();$('status').textContent='Giá SALE phải là số tiền hợp lệ, không âm.';return;}
  const result=combineBill(calculateBookingPrice({start,end,price,site,adj,promoPrice,priorNightOccupied:$('priorNightOccupied').checked}),chosenFood);
@@ -1496,7 +1516,7 @@ function calculate(){
  let message='Đã cập nhật phép tính.';
  if(result.segments.some(seg=>seg.flat)){
    const mixed=result.segments.some(seg=>!seg.flat&&(seg.label==='Qua đêm'||seg.label==='Ngày đêm'));
-   message=mixed?'Mỗi gói áp dụng giá của tháng bắt đầu gói. Xem chi tiết bên dưới.':'CS4 áp dụng đồng giá 400.000đ mỗi gói trong tháng 12/2026.';
+   message=mixed?'Mỗi gói tính theo ngày bắt đầu. Xem chi tiết bên dưới.':'CS4 áp dụng đồng giá 400.000đ mỗi gói từ 01/12 đến hết 31/12/2026.';
  }
  if(promoPrice>0){
    const sale=saleWindow(start);
@@ -1840,21 +1860,13 @@ function buildPricingNote(result){
    lines.push('');
  }
  const chargeDates=segments.filter(seg=>!seg.flat&&(seg.label==='Qua đêm'||seg.label==='Ngày đêm')).map(seg=>seg.start);
- const hasJanuary=chargeDates.some(isJanuary2027);
- const hasStandard=chargeDates.some(d=>d.getTime()>=STANDARD_DISCOUNT_START&&!isJanuary2027(d));
- if(hasJanuary){
-   lines.push('ƯU ĐÃI THÁNG 01/2027 · CẢ 4 CƠ SỞ');
-   lines.push('Từ 01/01/2027 đến hết 31/01/2027');
-   lines.push('T2–T5 giảm 10% | T6, T7 và CN đúng giá');
-   lines.push('');
- }
- if(hasStandard){
-   lines.push('ƯU ĐÃI MẶC ĐỊNH');
-   lines.push('CS1–CS3 trong tháng 12/2026 và cả 4 cơ sở từ 01/02/2027');
+ const hasDecemberWeekly=chargeDates.some(d=>d.getTime()>=STANDARD_DISCOUNT_START&&d.getTime()<ALL_BRANCHES_WEEKLY_START);
+ const hasWeekly=chargeDates.some(d=>d.getTime()>=ALL_BRANCHES_WEEKLY_START);
+ if(hasDecemberWeekly||hasWeekly){
+   lines.push('ƯU ĐÃI THEO NGÀY TRONG TUẦN');
+   if(hasDecemberWeekly)lines.push('CS1–CS3 áp dụng trong tháng 12/2026.');
+   if(hasWeekly)lines.push('Cả 4 cơ sở áp dụng từ 01/01/2027 đến khi có thông báo mới.');
    lines.push('T2–T5 và CN giảm 15% | T6 giảm 5% | T7 đúng giá');
-   lines.push('');
- }
- if(hasJanuary||hasStandard){
    lines.push('Mức giảm tính theo ngày bắt đầu của từng khoảng qua đêm hoặc ngày đêm.');
    lines.push('Giá theo giờ, giờ lẻ và gói SALE không giảm thêm.');lines.push('');
  }
