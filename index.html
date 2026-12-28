@@ -1796,9 +1796,8 @@ $('copyCloseForm').addEventListener('click',async()=>{
  const branchAddresses={ndh:'144 Nguyễn Đình Hoàn',llq:'89 Lạc Long Quân',dc:'260 Đội Cấn',cs4:'209 Đội Cấn'};
  const fmtDateTime=value=>{
   if(!value)return '—';
-  const d=new Date(value);
-  if(Number.isNaN(d.getTime()))return value.replace('T',' ');
-  return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',hour12:false});
+  const [date,time]=value.split('T');
+  return time.slice(0,5)+'  '+date.split('-').reverse().join('/');
  };
  const deposit=readMoneyInput('depositAmount',0);
  if(deposit===null){$('copystatus').textContent='Tiền cọc phải là số tiền hợp lệ, không âm.';return;}
@@ -2294,6 +2293,11 @@ function sunRouteMessage(site){
  });
 })();
 </script>
+<style>
+#localCheckinPreview{height:clamp(190px,33vh,288px);line-height:1.65}
+#localBookingHint{margin:6px 0 12px;line-height:1.5}
+#localBookingHint.error{color:#a64132}
+</style>
 <template id="localToolsTemplate">
  <button class="btn secondary" type="button" data-open-local-tools>Công cụ nội bộ</button>
  <dialog class="room-video-dialog" aria-labelledby="localToolsTitle">
@@ -2303,7 +2307,7 @@ function sunRouteMessage(site){
   </header>
   <label class="room-video-copy-label" for="localCheckinData">File dữ liệu check-in trên máy</label>
   <input id="localCheckinData" type="file" accept=".json,application/json">
-  <p class="room-video-help">Chọn file riêng để sử dụng trong phiên này.</p>
+  <p class="room-video-help" id="localBookingHint" role="status">Chọn file riêng để sử dụng trong phiên này.</p>
   <label class="room-video-copy-label" for="localCheckinPreview">Nội dung gửi khách</label>
   <textarea class="room-video-caption" id="localCheckinPreview" readonly spellcheck="false"></textarea>
   <div class="room-video-actions">
@@ -2325,6 +2329,7 @@ function sunRouteMessage(site){
  const dialog = content.querySelector('dialog');
  const input = dialog.querySelector('#localCheckinData');
  const preview = dialog.querySelector('#localCheckinPreview');
+ const hint = dialog.querySelector('#localBookingHint');
  const status = dialog.querySelector('[data-local-status]');
  const selectionLabel = dialog.querySelector('[data-local-room]');
  const clear = dialog.querySelector('[data-clear-local-data]');
@@ -2337,21 +2342,49 @@ function sunRouteMessage(site){
  document.querySelector('#qrPanel .quick-grid').append(open);
  document.body.append(dialog);
 
- function currentMessages() {
+ function currentMessages(booking) {
   const locationData = data?.sites?.[site.value];
   const route = guestGuideURL(SUN_GUIDE_CODES[site.value]);
   const updateGuide = text => text?.replace(/https?:\/\/[^\s]+?\?guide=cs[1-4]\/?|https?:\/\/sun-homestay-[a-z-]+\.[a-z0-9-]+\.chatgpt\.site\/cs[1-4]\/?/gi, () => route);
   return {
-   checkin: updateGuide(locationData?.rooms?.[room.value]),
+   checkin: checkinWithBooking(updateGuide(locationData?.rooms?.[room.value]), booking),
    map: updateGuide(locationData?.map),
    video: sunRouteMessage(site.value)
   };
  }
 
+ // Giữ nguyên hướng dẫn nạp từ tệp riêng. Mỗi lần xem hay sao chép đều ghép lại từ bản gốc.
+ function checkinWithBooking(text, booking) {
+  if (!text || !booking) return text;
+  const { start, end, total } = booking;
+  const pad = n => String(n).padStart(2, '0');
+  const withYear = start.getFullYear() !== end.getFullYear();
+  const when = d => d.getHours() + 'h' + (d.getMinutes() ? pad(d.getMinutes()) : '') +
+   ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + (withYear ? '/' + d.getFullYear() : '');
+  const dong = Math.round(total);
+  const amount = dong % 1000 === 0 ? (dong / 1000) + 'k' : foodMoney(dong);
+  const lines = text.split(/\r?\n/);
+  const i = lines.findIndex(line => /HƯỚNG DẪN.*CHECK[ -]?IN.*PHÒNG/i.test(line));
+  const times = ['Checkin ' + when(start), 'Checkout ' + when(end)];
+  if (i >= 0) {
+   lines[i] = lines[i].trimEnd() + '  ' + amount;
+   lines.splice(i + 1, 0, ...times);
+  } else {
+   lines.unshift('P' + room.value + '  ' + amount, ...times);
+  }
+  return lines.join('\n');
+ }
+
  function showSelection() {
-  const messages = currentMessages();
+  const messages = currentMessages(currentPricingResult);
+  hint.classList.toggle('error', !!data && !currentPricingResult);
+  hint.textContent = !data ? 'Chọn file riêng để sử dụng trong phiên này.' : currentPricingResult
+   ? 'Giờ nhận, giờ trả và tổng tiền lấy từ đơn đang chọn. Tổng tiền chưa trừ tiền cọc.'
+   : 'Chưa tính được tiền phòng. Kiểm tra giờ nhận, giờ trả và số tiền điều chỉnh trước khi gửi khách.';
+  setStatus('');
   selectionLabel.textContent = site.options[site.selectedIndex].text + ' · P' + room.value;
   preview.value = messages.checkin ?? '';
+  preview.scrollTop = 0;
   for (const button of buttons) button.disabled = !messages[button.dataset.localCopy];
   clear.disabled = !data;
  }
@@ -2392,10 +2425,19 @@ function sunRouteMessage(site){
 
  for (const button of buttons) {
   button.addEventListener('click', async () => {
-   const message = currentMessages()[button.dataset.localCopy];
+   const action = button.dataset.localCopy;
+   if (action === 'checkin') {
+    calculate();
+    showSelection();
+   }
+   const message = currentMessages(currentPricingResult)[action];
    if (!message) return;
    preview.value = message;
-   await copyTextWithStatus(message, 'Đã sao chép nội dung gửi khách.', {
+   preview.scrollTop = 0;
+   const success = action === 'checkin' && !currentPricingResult
+    ? 'Đã sao chép hướng dẫn gốc, chưa có giờ nhận, giờ trả và tổng tiền.'
+    : 'Đã sao chép nội dung gửi khách.';
+   await copyTextWithStatus(message, success, {
     status, field: preview,
     failureMessage: 'Hãy chọn nội dung trong khung và bấm Ctrl+C.'
    });
@@ -2409,12 +2451,15 @@ function sunRouteMessage(site){
   setStatus('Đã xóa dữ liệu khỏi phiên này.');
  });
  open.addEventListener('click', () => {
+  calculate();
   showSelection();
   dialog.showModal();
  });
  dialog.querySelector('[data-close-local-tools]').addEventListener('click', () => dialog.close());
  dialog.addEventListener('close', () => { preview.value = ''; });
- for (const field of [site, room]) field.addEventListener('change', showSelection);
+ for (const field of [site, room]) field.addEventListener('change', () => {
+  if (dialog.open) showSelection();
+ });
 })();
 </script>
 </body></html>
