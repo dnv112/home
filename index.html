@@ -4,6 +4,8 @@
 <head>
 <meta charset="utf-8"/><meta name="description" content="Sun Homestay – Tính tiền đặt phòng, ưu đãi, gia hạn và xuất phiếu thanh toán cho 4 cơ sở."/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta name="referrer" content="no-referrer"/>
+<meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
 <meta name="robots" content="noindex,nofollow,noarchive"/>
 <meta name="theme-color" content="#143657"/>
 <title>Sun Homestay V4 | Đặt phòng & Tính tiền</title>
@@ -2294,33 +2296,82 @@ function sunRouteMessage(site){
 })();
 </script>
 <style>
-#localCheckinPreview{height:clamp(190px,33vh,288px);line-height:1.65}
-#localBookingHint{margin:6px 0 12px;line-height:1.5}
-#localBookingHint.error{color:#a64132}
+#qrPanel .quick-grid [data-open-local-tools]{background:#eef5fa;border-color:#cbddea}
+#qrPanel .quick-grid [data-open-local-tools]:hover{background:#e1eef7}
+#qrPanel .quick-grid [data-open-local-tools].loaded .button-icon{background:#d8f0e6;color:#19664c}
+.local-dialog{width:min(730px,calc(100vw - 22px));overscroll-behavior:contain}
+.local-dialog [hidden]{display:none}
+.local-dialog .room-video-head{margin-bottom:15px}
+.local-dialog [data-local-room]{color:#315f85;font-weight:600;overflow-wrap:anywhere}
+.local-import{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:11px;border:1px solid #dae5ef;background:#f5f9fd}
+.local-import>div{flex:1;min-width:0}
+.local-import strong{display:block;font-size:13px}
+.local-import small{display:block;margin-top:3px;color:#516b84;font-size:12px;line-height:1.5}
+.local-dialog .local-pick{position:relative;overflow:hidden;width:auto;flex-shrink:0;padding:8px 13px;min-height:39px}
+.local-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.local-pick:focus-within{outline:3px solid #5f93c4;outline-offset:2px}
+.local-dialog [data-clear-local-data]{cursor:pointer;background:transparent;color:#526a84;border:0;padding:6px 2px;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.local-dialog [data-clear-local-data]:hover{color:#9a3024}
+.local-dialog.loaded .local-import{background:#f0f9f5;border-color:#c6e5d8}
+.local-dialog.loaded .local-import strong{color:#155f49}
+.local-preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 7px}
+.local-preview-head label{margin:0}
+#localCheckinPreview{height:clamp(190px,37vh,336px);line-height:1.6;font-size:14px;resize:vertical;overflow-wrap:anywhere}
+#localCheckinPreview::placeholder{color:#597692}
+#localBookingHint{margin:8px 0 0;line-height:1.5}
+#localBookingHint.error{color:#97402d}
+.local-dialog .room-video-actions{grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:14px}
+.local-dialog .room-video-actions button{padding:9px 6px;min-width:0;font-size:13px}
+.local-dialog .room-video-actions button:disabled{cursor:not-allowed;opacity:.54}
+.local-dialog .room-video-status:empty{display:none}
+@media(max-width:570px){
+ .local-dialog{padding:15px}
+ .local-dialog .room-video-actions{grid-template-columns:1fr 1fr}
+ .local-dialog [data-local-copy="checkin"]{grid-column:1/-1}
+ .local-import{flex-wrap:wrap;padding:11px;gap:9px}
+ .local-import>div{flex-basis:100%}
+ .local-dialog .local-pick{width:100%}
+ #localCheckinPreview{height:clamp(155px,32dvh,270px)}
+}
 </style>
 <template id="localToolsTemplate">
- <button class="btn secondary" type="button" data-open-local-tools>Công cụ nội bộ</button>
- <dialog class="room-video-dialog" aria-labelledby="localToolsTitle">
+ <button class="btn secondary" type="button" aria-haspopup="dialog" data-open-local-tools>
+  <span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg></span>
+  <span>Công cụ nội bộ</span>
+ </button>
+ <dialog class="room-video-dialog local-dialog" aria-labelledby="localToolsTitle">
   <header class="room-video-head">
-   <div><h2 id="localToolsTitle">Hướng dẫn nội bộ</h2><p data-local-room></p></div>
+   <div><h2 id="localToolsTitle">Hướng dẫn Check-in</h2><p data-local-room></p></div>
    <button class="room-video-close" type="button" aria-label="Đóng" data-close-local-tools>×</button>
   </header>
-  <label class="room-video-copy-label" for="localCheckinData">File dữ liệu check-in trên máy</label>
-  <input id="localCheckinData" type="file" accept=".json,application/json">
-  <p class="room-video-help" id="localBookingHint" role="status">Chọn file riêng để sử dụng trong phiên này.</p>
-  <label class="room-video-copy-label" for="localCheckinPreview">Nội dung gửi khách</label>
-  <textarea class="room-video-caption" id="localCheckinPreview" readonly spellcheck="false"></textarea>
+  <div class="local-import">
+   <div>
+    <strong id="localDataState" role="status">Chưa nạp dữ liệu phòng</strong>
+    <small id="localScope">Chọn file JSON riêng trên máy. Chỉ đăng file HTML lên GitHub.</small>
+   </div>
+   <label class="btn secondary local-pick">
+    <span id="localPickText">Nạp file JSON</span>
+    <input id="localCheckinData" type="file" accept=".json,application/json" autocomplete="off" aria-describedby="localScope">
+   </label>
+  </div>
+  <div class="local-preview-head">
+   <label class="room-video-copy-label" for="localCheckinPreview" id="localPreviewLabel">Nội dung gửi khách</label>
+   <button type="button" hidden disabled data-clear-local-data>Xóa dữ liệu phiên này</button>
+  </div>
+  <textarea class="room-video-caption" id="localCheckinPreview" readonly autocomplete="off" autocorrect="off" spellcheck="false" translate="no" placeholder="Hướng dẫn của phòng đã chọn sẽ hiện ở đây sau khi nạp file."></textarea>
+  <p class="room-video-help" id="localBookingHint"></p>
   <div class="room-video-actions">
    <button class="btn" type="button" data-local-copy="checkin" disabled>Sao chép Check-in</button>
    <button class="btn secondary" type="button" data-local-copy="map" disabled>Cơ sở &amp; Map</button>
    <button class="btn secondary" type="button" data-local-copy="video" disabled>Video đường đi</button>
-   <button class="btn secondary" type="button" data-clear-local-data disabled>Xóa dữ liệu phiên này</button>
   </div>
   <p class="room-video-status" role="status" data-local-status></p>
  </dialog>
 </template>
 <script id="local-tools-controller">
 (() => {
+ 'use strict';
+ // Chỉ khởi tạo công cụ nhập dữ liệu khi mở tệp trực tiếp trên máy.
  if (location.protocol !== 'file:') return;
 
  const template = document.getElementById('localToolsTemplate');
@@ -2329,64 +2380,82 @@ function sunRouteMessage(site){
  const dialog = content.querySelector('dialog');
  const input = dialog.querySelector('#localCheckinData');
  const preview = dialog.querySelector('#localCheckinPreview');
+ const label = dialog.querySelector('#localPreviewLabel');
  const hint = dialog.querySelector('#localBookingHint');
  const status = dialog.querySelector('[data-local-status]');
  const selectionLabel = dialog.querySelector('[data-local-room]');
  const clear = dialog.querySelector('[data-clear-local-data]');
+ const state = dialog.querySelector('#localDataState');
+ const scope = dialog.querySelector('#localScope');
+ const pickText = dialog.querySelector('#localPickText');
  const buttons = Array.from(dialog.querySelectorAll('[data-local-copy]'));
  const site = $('site');
  const room = $('room');
+ const siteRooms = Object.entries(roomMap);
+ const roomCount = siteRooms.reduce((n, [,rooms]) => n + Object.keys(rooms).length, 0);
  let data = null;
  let readVersion = 0;
 
  document.querySelector('#qrPanel .quick-grid').append(open);
  document.body.append(dialog);
+ template.remove();
 
- function currentMessages(booking) {
+ function validFile(value) {
+  if (value?.version !== 1 || !value.sites) return false;
+  const validText = text => typeof text === 'string' && !!text.trim() && text.length <= 4096;
+  return siteRooms.every(([code, rooms]) => {
+   const entry = value.sites[code];
+   return validText(entry?.map) && Object.keys(rooms).every(id => {
+    const text = entry?.rooms?.[id];
+    if (!validText(text)) return false;
+    const titleRoom = text.match(/HƯỚNG DẪN[^\r\n]*?PHÒNG\s*:\s*P(\d+)\b/i);
+    return !titleRoom || titleRoom[1] === id;
+   });
+  });
+ }
+
+ // Dùng giờ địa phương đã nhập, kể cả khi chưa tính tiền phòng.
+ function stayTimes() {
+  const start = $('checkin').value;
+  const end = $('checkout').value;
+  const valid = value => !!value && Number.isFinite(Date.parse(value));
+  const reversed = valid(start) && valid(end) && start >= end;
+  const format = value => {
+   if (!valid(value) || reversed) return '---';
+   const [date,time] = value.split('T');
+   return time.slice(0,5) + '  ' + date.split('-').reverse().join('/');
+  };
+  return {gioNhan:format(start), gioTra:format(end), reversed};
+ }
+
+ function checkinMessage(text, times) {
+  if (!text) return '';
+  const lines = text.trim().split(/\r?\n/);
+  const index = lines.findIndex(line => /HƯỚNG DẪN.*CHECK[ -]?IN.*PHÒNG/i.test(line));
+  const title = index >= 0 ? lines[index].trim() : '';
+  const listed = title.match(/PHÒNG\s*:\s*P\d+\s+[-–—]\s+(.+)$/i);
+  const address = listed ? listed[1].trim() : siteConfig[site.value].street
+   .split(/\s+[–·-]\s+/)[0].replace(/, (ngõ|ngách|hẻm) /gi, s => s.slice(0,2) + s[2].toUpperCase() + s.slice(3));
+  const tieuDe = 'Homestay: HƯỚNG DẪN KHI CHECK IN & CHECK OUT PHÒNG : P' + room.value + ' - ' + address;
+  // Tệp đời trước có thể có tiêu đề riêng theo cơ sở hoặc mẫu chứa tiền.
+  const custom = typeof data.checkinHeader === 'string' ? data.checkinHeader.replace(/\r\n/g, '\n').trim() : '';
+  const header = /^\{tieuDe\}\nGiờ check-in:[ \t]*\{gioNhan\}\nGiờ check-out:[ \t]*\{gioTra\}$/i.test(custom)
+   ? custom : '{tieuDe}\nGiờ check-in:  {gioNhan}\nGiờ check-out: {gioTra}';
+  const fields = {tieuDe, gioNhan:times.gioNhan, gioTra:times.gioTra};
+  const body = lines.slice(index + 1);
+  while (body.length && (!body[0].trim() || /^\s*(?:giờ\s+)?check[ -]?(?:in|out)\b/i.test(body[0]))) body.shift();
+  return [header.replace(/\{(tieuDe|gioNhan|gioTra)\}/g, (_,key) => fields[key]), ...body].join('\n');
+ }
+
+ function currentMessages(times) {
   const locationData = data?.sites?.[site.value];
   const route = guestGuideURL(SUN_GUIDE_CODES[site.value]);
   const updateGuide = text => text?.replace(/https?:\/\/[^\s]+?\?guide=cs[1-4]\/?|https?:\/\/sun-homestay-[a-z-]+\.[a-z0-9-]+\.chatgpt\.site\/cs[1-4]\/?/gi, () => route);
   return {
-   checkin: checkinWithBooking(updateGuide(locationData?.rooms?.[room.value]), booking),
+   checkin: checkinMessage(updateGuide(locationData?.rooms?.[room.value]), times),
    map: updateGuide(locationData?.map),
    video: sunRouteMessage(site.value)
   };
- }
-
- // Giữ nguyên hướng dẫn nạp từ tệp riêng. Mỗi lần xem hay sao chép đều ghép lại từ bản gốc.
- function checkinWithBooking(text, booking) {
-  if (!text || !booking) return text;
-  const { start, end, total } = booking;
-  const pad = n => String(n).padStart(2, '0');
-  const withYear = start.getFullYear() !== end.getFullYear();
-  const when = d => d.getHours() + 'h' + (d.getMinutes() ? pad(d.getMinutes()) : '') +
-   ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + (withYear ? '/' + d.getFullYear() : '');
-  const dong = Math.round(total);
-  const amount = dong % 1000 === 0 ? (dong / 1000) + 'k' : foodMoney(dong);
-  const lines = text.split(/\r?\n/);
-  const i = lines.findIndex(line => /HƯỚNG DẪN.*CHECK[ -]?IN.*PHÒNG/i.test(line));
-  const times = ['Checkin ' + when(start), 'Checkout ' + when(end)];
-  if (i >= 0) {
-   lines[i] = lines[i].trimEnd() + '  ' + amount;
-   lines.splice(i + 1, 0, ...times);
-  } else {
-   lines.unshift('P' + room.value + '  ' + amount, ...times);
-  }
-  return lines.join('\n');
- }
-
- function showSelection() {
-  const messages = currentMessages(currentPricingResult);
-  hint.classList.toggle('error', !!data && !currentPricingResult);
-  hint.textContent = !data ? 'Chọn file riêng để sử dụng trong phiên này.' : currentPricingResult
-   ? 'Giờ nhận, giờ trả và tổng tiền lấy từ đơn đang chọn. Tổng tiền chưa trừ tiền cọc.'
-   : 'Chưa tính được tiền phòng. Kiểm tra giờ nhận, giờ trả và số tiền điều chỉnh trước khi gửi khách.';
-  setStatus('');
-  selectionLabel.textContent = site.options[site.selectedIndex].text + ' · P' + room.value;
-  preview.value = messages.checkin ?? '';
-  preview.scrollTop = 0;
-  for (const button of buttons) button.disabled = !messages[button.dataset.localCopy];
-  clear.disabled = !data;
  }
 
  function setStatus(message, error = false) {
@@ -2394,71 +2463,90 @@ function sunRouteMessage(site){
   status.classList.toggle('error', error);
  }
 
- function validateFile(value) {
-  if (value?.version !== 1 || !value.sites) return false;
-  return Object.entries(roomMap).every(([code, rooms]) => {
-   const entry = value.sites[code];
-   const fields = [entry?.map, ...Object.keys(rooms).map(id => entry?.rooms?.[id])];
-   return fields.every(text => typeof text === 'string' && text.trim() && text.length <= 4096);
-  });
+ function showSelection(action = 'checkin') {
+  const times = stayTimes();
+  const messages = currentMessages(times);
+  const loaded = !!data;
+  const missing = times.gioNhan === '---' || times.gioTra === '---';
+  open.classList.toggle('loaded', loaded);
+  dialog.classList.toggle('loaded', loaded);
+  state.textContent = loaded ? 'Đã nạp ' + roomCount + ' phòng · ' + siteRooms.length + ' cơ sở' : 'Chưa nạp dữ liệu phòng';
+  scope.textContent = loaded ? 'Dữ liệu chỉ dùng trong thẻ này. Tải lại trang để xóa khỏi phiên.' : 'Chọn file JSON riêng trên máy. Chỉ đăng file HTML lên GitHub.';
+  pickText.textContent = loaded ? 'Đổi file JSON' : 'Nạp file JSON';
+  clear.disabled = clear.hidden = !loaded;
+  selectionLabel.textContent = site.options[site.selectedIndex].text + ' · P' + room.value;
+  label.textContent = {checkin:'Nội dung gửi khách',map:'Địa chỉ và bản đồ',video:'Video đường đi'}[action];
+  hint.hidden = action !== 'checkin' || !loaded;
+  hint.classList.toggle('error', loaded && missing);
+  hint.textContent = times.reversed ? 'Giờ trả phòng phải sau giờ nhận. Kiểm tra lại hai mốc giờ trên đơn.'
+   : missing ? 'Giờ chưa nhập sẽ hiện là “---”. Bạn có thể bổ sung trên đơn trước khi gửi.'
+   : 'Kiểm tra phòng và thời gian trước khi gửi khách.';
+  preview.value = messages[action] || '';
+  preview.scrollTop = 0;
+  for (const button of buttons) button.disabled = !messages[button.dataset.localCopy];
+  setStatus('');
+  return {message:preview.value, missing};
+ }
+
+ function clearSession() {
+  ++readVersion;
+  input.value = '';
+  data = null;
+  preview.value = '';
+  showSelection();
  }
 
  input.addEventListener('change', async () => {
   const file = input.files[0];
   if (!file) return;
-  const version = ++readVersion;
-  input.value = '';
-  data = null;
-  showSelection();
+  clearSession();
+  const version = readVersion;
+  state.textContent = 'Đang kiểm tra file…';
   try {
-   if (file.size > 300000) throw new Error('Invalid file');
-   const parsed = JSON.parse(await file.text());
+   if (file.size > 300000) throw new Error();
+   const parsed = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
    if (version !== readVersion) return;
-   if (!validateFile(parsed)) throw new Error('Invalid file');
+   if (!validFile(parsed)) throw new Error();
    data = parsed;
    showSelection();
-   setStatus('Đã nạp dữ liệu. Bạn có thể sao chép nội dung.');
   } catch {
-   if (version === readVersion) setStatus('File dữ liệu không hợp lệ. Hãy chọn file Checkin_PRIVATE.json đã tải.', true);
+   if (version !== readVersion) return;
+   clearSession();
+   setStatus('Không đọc được dữ liệu phòng. Hãy chọn đúng file Sun_Homestay_Checkin_PRIVATE.json.', true);
   }
  });
 
  for (const button of buttons) {
   button.addEventListener('click', async () => {
    const action = button.dataset.localCopy;
-   if (action === 'checkin') {
-    calculate();
-    showSelection();
-   }
-   const message = currentMessages(currentPricingResult)[action];
+   const {message, missing} = showSelection(action);
    if (!message) return;
-   preview.value = message;
-   preview.scrollTop = 0;
-   const success = action === 'checkin' && !currentPricingResult
-    ? 'Đã sao chép hướng dẫn gốc, chưa có giờ nhận, giờ trả và tổng tiền.'
+   const success = action === 'checkin' && missing
+    ? 'Đã sao chép. Bổ sung giờ còn thiếu trước khi gửi khách.'
     : 'Đã sao chép nội dung gửi khách.';
    await copyTextWithStatus(message, success, {
-    status, field: preview,
-    failureMessage: 'Hãy chọn nội dung trong khung và bấm Ctrl+C.'
+    status, field:preview,
+    failureMessage:'Hãy sao chép phần nội dung đã chọn trong khung.'
    });
   });
  }
 
  clear.addEventListener('click', () => {
-  ++readVersion;
-  data = null;
-  showSelection();
-  setStatus('Đã xóa dữ liệu khỏi phiên này.');
+  clearSession();
+  setStatus('Đã xóa dữ liệu khỏi phiên này. File trên máy vẫn được giữ nguyên.');
  });
  open.addEventListener('click', () => {
-  calculate();
   showSelection();
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
  });
  dialog.querySelector('[data-close-local-tools]').addEventListener('click', () => dialog.close());
- dialog.addEventListener('close', () => { preview.value = ''; });
- for (const field of [site, room]) field.addEventListener('change', () => {
+ dialog.addEventListener('close', () => { preview.value = ''; setStatus(''); });
+ for (const field of [site,room,$('checkin'),$('checkout')]) field.addEventListener('change', () => {
   if (dialog.open) showSelection();
+ });
+ window.addEventListener('pagehide', () => {
+  clearSession();
+  if (dialog.open) dialog.close();
  });
 })();
 </script>
