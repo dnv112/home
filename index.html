@@ -916,7 +916,7 @@ cs4:{'PHÒNG GOLD':{h2:199000,h3:239000,night:450000,day:570000,extra:80000,over
 };
 const roomMap={
 ndh:{101:'PHÒNG THƯỜNG',201:'PHÒNG THƯỜNG',202:'PHÒNG SUITE',301:'PHÒNG VIP',302:'PHÒNG SUITE',401:'PHÒNG VIP',402:'PHÒNG SUITE',501:'PHÒNG VIP',502:'PHÒNG SUITE',601:'PHÒNG VIP',602:'PHÒNG SUITE',701:'PHÒNG VIP',702:'PHÒNG SUITE'},
-llq:{201:'PHÒNG SUITE',202:'PHÒNG VIP',301:'PHÒNG SUITE',302:'PHÒNG VIP',401:'PHÒNG SUITE',501:'PHÒNG SUITE',502:'PHÒNG VIP',601:'PHÒNG SUITE',602:'PHÒNG VIP'},
+llq:{201:'PHÒNG SUITE',202:'PHÒNG VIP',301:'PHÒNG SUITE',302:'PHÒNG VIP',401:'PHÒNG SUITE',402:'PHÒNG VIP',501:'PHÒNG SUITE',502:'PHÒNG VIP',601:'PHÒNG SUITE',602:'PHÒNG VIP'},
 dc:{201:'PHÒNG GOLD',202:'PHÒNG VIP',301:'PHÒNG GOLD',302:'PHÒNG VIP',401:'PHÒNG GOLD',402:'PHÒNG VIP',501:'PHÒNG GOLD',502:'PHÒNG VIP',601:'PHÒNG SUITE',602:'PHÒNG DIAMOND',701:'PHÒNG SUITE'},
 cs4:{101:'PHÒNG GOLD',202:'PHÒNG GOLD',302:'PHÒNG GOLD',402:'PHÒNG VIP',502:'PHÒNG VIP',201:'PHÒNG SUITE',301:'PHÒNG SUITE',401:'PHÒNG DIAMOND',501:'PHÒNG DIAMOND'}
 };
@@ -2148,6 +2148,7 @@ document.querySelectorAll('.side-link').forEach(link=>link.addEventListener('cli
   "301":{"path":"/media/llq/p301.mp4","poster":"/media/llq/p301.jpg","bytes":8113136,"duration":29.9,"type":"Suite"},
   "302":{"path":"/media/llq/p202-302.mp4","poster":"/media/llq/p202-302.jpg","bytes":6825031,"duration":25.4,"type":"VIP","rooms":["202","302"]},
   "401":{"path":"/media/llq/p401.mp4","poster":"/media/llq/p401.jpg","bytes":7643901,"duration":28.3,"type":"Suite"},
+  "402":{"path":"https://sun-homestay-duong-vao.seasonalcrayon9.chatgpt.site/media/llq/p402.mp4","poster":"https://sun-homestay-duong-vao.seasonalcrayon9.chatgpt.site/media/llq/p402.jpg","bytes":3847811,"duration":23.733333,"type":"VIP","guest":"https://sun-homestay-duong-vao.seasonalcrayon9.chatgpt.site/phong/cs2/p402/"},
   "501":{"path":"/media/llq/p501.mp4","poster":"/media/llq/p501.jpg","bytes":4751937,"duration":17.9,"type":"Suite"},
   "502":{"path":"/media/llq/p502.mp4","poster":"/media/llq/p502.jpg","bytes":6355004,"duration":23.3,"type":"VIP"},
   "601":{"path":"/media/llq/p601.mp4","poster":"/media/llq/p601.jpg","bytes":12878979,"duration":47.8,"type":"Suite"},
@@ -2172,7 +2173,7 @@ document.querySelectorAll('.side-link').forEach(link=>link.addEventListener('cli
  const byId=$,dialog=byId('roomVideoDialog'),player=byId('roomVideoPlayer'),open=byId('openRoomVideo'),status=byId('roomVideoStatus');
  let selection=null,videoLoadFailed=false;
  const mediaUrl=path=>new URL(path,viewerOrigin+'/').href;
- const guestLink=(site,room)=>{const u=new URL(viewerOrigin);u.searchParams.set('cs',site);u.searchParams.set('room',room);return u.href;};
+ const guestLink=(site,room)=>{const direct=videos[site]?.[room]?.guest;if(direct)return direct;const u=new URL(viewerOrigin);u.searchParams.set('cs',site);u.searchParams.set('room',room);return u.href;};
  const message=(site,room,meta)=>'Video phòng P'+room+' · '+meta.type+'\n'+videoSites[site].code+': '+videoSites[site].name+'\nXem video: '+guestLink(site,room)+'\nBooking / Zalo: 0975.758.403';
  function sync(){const site=byId('site').value,room=byId('room').value,available=Boolean(videos[site]?.[room]);open.disabled=!available;byId('roomVideoButtonLabel').textContent=available?'Video P'+room:'Chưa có video';open.title=available?'Xem video và sao chép gửi khách P'+room:'Chưa có video cho phòng đang chọn';}
  function release(){selection=null;videoLoadFailed=false;player.pause();player.removeAttribute('src');player.removeAttribute('poster');player.load();}
@@ -2393,6 +2394,7 @@ function sunRouteMessage(site){
  const room = $('room');
  const siteRooms = Object.entries(roomMap);
  const roomCount = siteRooms.reduce((n, [,rooms]) => n + Object.keys(rooms).length, 0);
+ const noDataPlaceholder = preview.placeholder;
  let data = null;
  let readVersion = 0;
 
@@ -2407,6 +2409,8 @@ function sunRouteMessage(site){
    const entry = value.sites[code];
    return validText(entry?.map) && Object.keys(rooms).every(id => {
     const text = entry?.rooms?.[id];
+    // Các file nội bộ trước khi mở P402 tại CS2 vẫn dùng được cho 42 phòng cũ.
+    if (code === 'llq' && id === '402' && text === undefined) return true;
     if (!validText(text)) return false;
     const titleRoom = text.match(/HƯỚNG DẪN[^\r\n]*?PHÒNG\s*:\s*P(\d+)\b/i);
     return !titleRoom || titleRoom[1] === id;
@@ -2470,15 +2474,21 @@ function sunRouteMessage(site){
   const missing = times.gioNhan === '---' || times.gioTra === '---';
   open.classList.toggle('loaded', loaded);
   dialog.classList.toggle('loaded', loaded);
-  state.textContent = loaded ? 'Đã nạp ' + roomCount + ' phòng · ' + siteRooms.length + ' cơ sở' : 'Chưa nạp dữ liệu phòng';
+  const missingRoom = loaded && !messages.checkin;
+  const loadedCount = loaded ? siteRooms.reduce((n, [code, rooms]) =>
+   n + Object.keys(rooms).filter(id => data.sites[code].rooms[id]).length, 0) : 0;
+  const capacity = loadedCount === roomCount ? roomCount : loadedCount + '/' + roomCount;
+  state.textContent = loaded ? 'Đã nạp ' + capacity + ' phòng · ' + siteRooms.length + ' cơ sở' : 'Chưa nạp dữ liệu phòng';
+  preview.placeholder = missingRoom ? 'Chưa có hướng dẫn Check-in cho phòng này.' : noDataPlaceholder;
   scope.textContent = loaded ? 'Dữ liệu chỉ dùng trong thẻ này. Tải lại trang để xóa khỏi phiên.' : 'Chọn file JSON riêng trên máy. Chỉ đăng file HTML lên GitHub.';
   pickText.textContent = loaded ? 'Đổi file JSON' : 'Nạp file JSON';
   clear.disabled = clear.hidden = !loaded;
   selectionLabel.textContent = site.options[site.selectedIndex].text + ' · P' + room.value;
   label.textContent = {checkin:'Nội dung gửi khách',map:'Địa chỉ và bản đồ',video:'Video đường đi'}[action];
   hint.hidden = action !== 'checkin' || !loaded;
-  hint.classList.toggle('error', loaded && missing);
-  hint.textContent = times.reversed ? 'Giờ trả phòng phải sau giờ nhận. Kiểm tra lại hai mốc giờ trên đơn.'
+  hint.classList.toggle('error', missingRoom || (loaded && missing));
+  hint.textContent = missingRoom ? 'File JSON chưa có P' + room.value + ' tại ' + SUN_GUIDE_CODES[site.value].toUpperCase() + '. Nạp file đã bổ sung phòng này để sao chép Check-in.'
+   : times.reversed ? 'Giờ trả phòng phải sau giờ nhận. Kiểm tra lại hai mốc giờ trên đơn.'
    : missing ? 'Giờ chưa nhập sẽ hiện là “---”. Bạn có thể bổ sung trên đơn trước khi gửi.'
    : 'Kiểm tra phòng và thời gian trước khi gửi khách.';
   preview.value = messages[action] || '';
